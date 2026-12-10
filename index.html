@@ -287,7 +287,7 @@ const saiHTML=()=>`<div class="counter" id="sa">
 const sname=s=>A()?AR.stages[s.id][0]:s.n;
 const SH={en:{ihram:'Ihram',haram:'Haram',tawaf:'Tawaf',after:'Maqam',sai:'Sa\'i',hair:'Hair',madinah:'Madinah'},ar:{ihram:'الإحرام',haram:'الحرم',tawaf:'الطواف',after:'المقام',sai:'السعي',hair:'الحلق',madinah:'المدينة'}};
 const stnav=si=>{const nx=S[si+1],ar=A();return `<div class="stnav">${si>0?`<button class="btn" data-go="${S[si-1].id}">${ar?'رجوع':'Back'}</button>`:'<span></span>'}${nx?`<button class="go" data-go="${nx.id}" data-next="1">${ar?'التالي: '+sname(nx)+' ←':'Next: '+sname(nx)+' →'}</button>`:''}</div>`};
-const goStage=(id,next)=>{st.passed=st.passed||{};if(next)st.passed[st.stage]=1;delete st.passed[id];st.stage=id;save();renderStages();const n=document.querySelector('.nav');scrollTo({top:n.offsetTop,behavior:'smooth'})};
+const goStage=(id,next)=>{st.passed=st.passed||{};if(next)st.passed[st.stage]=1;delete st.passed[id];st.stage=id;save();renderStages();const sec=document.getElementById(id),nh=document.querySelector('.nav').offsetHeight;let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+scrollY-nh-8),behavior:rm?'auto':'smooth'})};
 function renderStages(){
  document.getElementById('stages').innerHTML=S.map((s,si)=>`<section class="stage" id="${s.id}"${s.id===st.stage?'':' hidden'}>
   <h2>${si+1}. ${A()?AR.stages[s.id][0]:s.n}</h2><p class="sub">${A()?AR.stages[s.id][1]:s.sub}</p>
