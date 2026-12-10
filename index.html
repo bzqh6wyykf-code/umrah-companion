@@ -47,10 +47,16 @@ html{scroll-padding-top:68px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;font-size:15px}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-.nav button{flex:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:500;white-space:nowrap}
-.nav button.done{border-color:var(--ok);color:var(--ok)}
-.nav button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav .scroll{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:10px 0 8px}
+.nav button{border:0;background:none;padding:2px 0;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mute)}
+.nav .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);transition:background .2s,border-color .2s}
+.nav .lb{font-size:11.5px;line-height:1.15;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav button.opt .dot{border-style:dashed}
+.nav button.done .dot{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.nav button.done .lb{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
+.nav button.cur .dot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.nav button.cur .lb{color:var(--ink)}
+@media(min-width:600px){.nav .lb{font-size:13px}.nav .dot{width:34px;height:34px}}
 .stnav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin:18px 0 8px}
 .stnav .btn{min-height:56px;padding:0 20px}
 .stnav .go{margin:0;min-height:56px;font-size:calc(17px*var(--fs))}
@@ -158,7 +164,7 @@ const D={
 const S=[
  {id:'ihram',n:'Ihram',sub:'Before and at the miqat',items:[
   {id:'ghusl',t:'Ghusl (or at least wudu), trim nails and hair',d:'Do this before ihram - cutting hair and nails is not allowed once you are in it.'},
-  {id:'perf',t:'Perfume your body, not your clothes',g:'m',d:'Before the intention only. No perfume after you enter ihram.'},
+  {id:'perf',t:'Before ihram: apply attar to your head and beard',g:'m',d:'Do this at your place of residence before your journey, before you enter ihram. Keep it off the ihram garments. Once you are in ihram, no perfume at all.'},
   {id:'clothes',t:'Put on the two white ihram sheets',g:'m',d:'Nothing sewn to the body\'s shape, no head covering, sandals that leave the ankle and top of the foot open.'},
   {id:'clothesw',t:'Wear ordinary loose, modest clothes',g:'w',d:'Any colour. Do not wear a niqab or gloves while in ihram - lower your scarf over your face near non-mahram men if you wish.'},
   {id:'pray',t:'Pray before the intention',d:'If a fard prayer is due, make your intention after it. Otherwise many pray two rak\'ah.'},
@@ -218,7 +224,7 @@ const AR={
  stages:{ihram:['الإحرام','قبل الميقات وعنده'],haram:['دخول الحرم','عند الوصول إلى المسجد الحرام'],tawaf:['الطواف','سبعة أشواط، والكعبة عن يسارك'],after:['بعد الطواف','مقام إبراهيم وزمزم'],sai:['السعي','سبعة أشواط تبدأ من الصفا'],hair:['الحلق','التحلل من الإحرام'],madinah:['المدينة','اختياري - ليس من العمرة، لكن فيه فضل عظيم']},
  items:{
   ghusl:['الاغتسال (أو الوضوء على الأقل)، وتقليم الأظفار وأخذ الشعر','افعل ذلك قبل الإحرام، فلا يجوز قص الشعر والأظفار بعده.'],
-  perf:['تطيّب في بدنك لا في ثيابك','قبل النية فقط، ولا طيب بعد الدخول في الإحرام.'],
+  perf:['قبل الإحرام: ضع العطر على رأسك ولحيتك','افعل ذلك في مكان إقامتك قبل السفر، أي قبل الدخول في الإحرام، واحذر أن يصيب ثياب الإحرام. وبعد الإحرام لا طيب مطلقاً.'],
   clothes:['البس الإزار والرداء الأبيضين','لا مخيط على قدر البدن، ولا غطاء للرأس، ونعلان يظهر منهما الكعب وظهر القدم.'],
   clothesw:['البسي ثيابك المعتادة الواسعة الساترة','بأي لون. لا تلبسي النقاب ولا القفازين في الإحرام، ولكِ أن تسدلي الخمار على وجهك عند الرجال الأجانب.'],
   pray:['الصلاة قبل النية','إن حضرت فريضة فأحرم بعدها، وإلا فكثير من الناس يصلون ركعتين.'],
@@ -279,8 +285,9 @@ const saiHTML=()=>`<div class="counter" id="sa">
  <div id="sanow"></div></div>`;
 
 const sname=s=>A()?AR.stages[s.id][0]:s.n;
-const stnav=si=>{const nx=S[si+1],ar=A();return `<div class="stnav">${si>0?`<button class="btn" data-go="${S[si-1].id}">${ar?'رجوع':'Back'}</button>`:'<span></span>'}${nx?`<button class="go" data-go="${nx.id}">${ar?'التالي: '+sname(nx)+' ←':'Next: '+sname(nx)+' →'}</button>`:''}</div>`};
-const goStage=id=>{st.stage=id;save();renderStages();const n=document.querySelector('.nav');scrollTo({top:n.offsetTop,behavior:'smooth'});const c=document.querySelector('.nav .cur');if(c)c.scrollIntoView({inline:'center',block:'nearest'})};
+const SH={en:{ihram:'Ihram',haram:'Haram',tawaf:'Tawaf',after:'Maqam',sai:'Sa\'i',hair:'Hair',madinah:'Madinah'},ar:{ihram:'الإحرام',haram:'الحرم',tawaf:'الطواف',after:'المقام',sai:'السعي',hair:'الحلق',madinah:'المدينة'}};
+const stnav=si=>{const nx=S[si+1],ar=A();return `<div class="stnav">${si>0?`<button class="btn" data-go="${S[si-1].id}">${ar?'رجوع':'Back'}</button>`:'<span></span>'}${nx?`<button class="go" data-go="${nx.id}" data-next="1">${ar?'التالي: '+sname(nx)+' ←':'Next: '+sname(nx)+' →'}</button>`:''}</div>`};
+const goStage=(id,next)=>{st.passed=st.passed||{};if(next)st.passed[st.stage]=1;delete st.passed[id];st.stage=id;save();renderStages();const n=document.querySelector('.nav');scrollTo({top:n.offsetTop,behavior:'smooth'})};
 function renderStages(){
  document.getElementById('stages').innerHTML=S.map((s,si)=>`<section class="stage" id="${s.id}"${s.id===st.stage?'':' hidden'}>
   <h2>${si+1}. ${A()?AR.stages[s.id][0]:s.n}</h2><p class="sub">${A()?AR.stages[s.id][1]:s.sub}</p>
@@ -360,12 +367,12 @@ function progress(){
  document.getElementById('pbar').style.width=(done/tot*100)+'%';
  document.getElementById('ptext').textContent=U().steps(done,tot);
  document.getElementById('pnext').textContent=next?U().next+next:U().done;
- document.getElementById('nav').innerHTML=S.map(s=>`<button data-go="${s.id}" class="${s.id===st.stage?'cur':s._d?'done':''}">${s._d?'✓ ':''}${sname(s)}</button>`).join('');
+ document.getElementById('nav').innerHTML=S.map((s,si)=>{const d=st.passed&&st.passed[s.id],c=s.id===st.stage;return `<button data-go="${s.id}" class="${c?'cur':d?'done':''}${s.opt?' opt':''}" aria-label="${sname(s)}" aria-current="${c?'step':'false'}"><span class="dot">${d&&!c?'✓':si+1}</span><span class="lb">${SH[st.lang][s.id]}</span></button>`}).join('');
 }
 
 document.getElementById('stages').addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;st.c[id]=e.target.checked;
  e.target.closest('.item').classList.toggle('on',e.target.checked);save();progress()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStage(b.dataset.go)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStage(b.dataset.go,!!b.dataset.next)});
 if(!S.some(s=>s.id===st.stage))st.stage='ihram';
 const nb=document.getElementById('night');
 if(st.night==null){try{st.night=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){st.night=false}}
@@ -378,7 +385,7 @@ const setFs=()=>document.documentElement.style.setProperty('--fs',st.fs);
 document.getElementById('fsUp').addEventListener('click',()=>{st.fs=Math.min(1.5,+(st.fs+.1).toFixed(1));setFs();save()});
 document.getElementById('fsDown').addEventListener('click',()=>{st.fs=Math.max(.8,+(st.fs-.1).toFixed(1));setFs();save()});
 const rb=document.getElementById('reset');let armed=null;
-rb.addEventListener('click',()=>{if(armed){clearTimeout(armed);armed=null;st={c:{},tawaf:0,sai:0,g:st.g,fs:st.fs,lang:st.lang,night:st.night,stage:'ihram'};save();st.lang=st.lang;rb.textContent=U().reset;renderStages();scrollTo(0,0);return}
+rb.addEventListener('click',()=>{if(armed){clearTimeout(armed);armed=null;st={c:{},tawaf:0,sai:0,g:st.g,fs:st.fs,lang:st.lang,night:st.night,stage:'ihram',passed:{}};save();st.lang=st.lang;rb.textContent=U().reset;renderStages();scrollTo(0,0);return}
  rb.textContent=U().arm;armed=setTimeout(()=>{armed=null;rb.textContent=U().reset},3500)});
 const lb=document.querySelectorAll('[data-l]');
 const setL=()=>{const r=document.documentElement;r.lang=st.lang;r.dir=A()?'rtl':'ltr';const u=U();
