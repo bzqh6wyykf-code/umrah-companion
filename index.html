@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Umrah companion</title>
-<meta name="claude:search" content="A step-by-step Umrah guide to use on a phone during the rites. Tick off each step from ihram to cutting the hair, tap a counter for each of the seven tawaf rounds and seven sa'i laps, and read each dua in Arabic with transliteration and meaning at the moment it is said. Switches between English and Arabic, right to left. Shows one stage at a time with Back and Next buttons, and has a black-and-gold night mode. Includes an optional Madinah section. Marble-white and black with gold, like a pocket prayer booklet with a tasbih counter.">
+<meta name="claude:search" content="A step-by-step Umrah guide to use on a phone during the rites. Tick off each step from ihram to cutting the hair, tap a counter for each of the seven tawaf rounds and seven sa'i laps, and read each dua in Arabic with transliteration and meaning at the moment it is said. Switches between English and Arabic, right to left. Shows one stage at a time with Back and Next buttons, and has a black-and-gold night mode. Includes an optional Madinah section and can be added to the home screen to work offline. Marble-white and black with gold, like a pocket prayer booklet with a tasbih counter.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Umrah">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -139,9 +147,18 @@ input:checked+.tick svg{opacity:1}
 .laps i.f{background:var(--gold);color:var(--bg)}
 .laps i.c{outline:3px solid var(--goldbg);outline-offset:2px}
 footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
+.dlg{position:fixed;inset:0;z-index:20;background:#0008;display:grid;place-items:end center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.dlg[hidden]{display:none}
+.dlg>div{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;width:min(440px,100%);box-shadow:0 10px 40px #0006;animation:fadein .2s ease-out}
+.dlg h3{margin:0 0 6px;font-size:19px}.dlg p{margin:0 0 16px;color:var(--mute)}
+.dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dlg button{min-height:52px;border-radius:12px;font-weight:700;font-size:16px}
+.dlg .no{border:1px solid var(--line);background:var(--card)}.dlg .yes{border:0;background:#b3261e;color:#fff}
+.inst{margin-top:12px}
 </style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgh"><div><h3 id="dlgh">Start over?</h3><p id="dlgp">This clears every tick and both counters. It can't be undone.</p><div class="row2"><button class="no" id="dlgno">Cancel</button><button class="yes" id="dlgyes">Clear all</button></div></div></div>
 <footer class="wrap" id="foot">
   <p id="foot1">Follows the widely taught Sunni method of Umrah. Some details differ between schools (for example the two rak'ah before ihram, or how much hair to trim): where your group's scholar teaches differently, follow them. Your ticks are saved on this phone only.</p>
+  <p class="inst" id="foot2">To use it offline, add it to your home screen: on iPhone open it in Safari, tap Share, then Add to Home Screen. On Android tap ⋮ in Chrome, then Add to Home screen or Install app. Open it once with signal first.</p>
 </footer>
 
 <script>
@@ -256,9 +273,9 @@ const AR={
  info:{ihram:['اجتنب في الإحرام',['قص الشعر أو الأظفار','الطيب في البدن أو الثوب أو الطعام','عقد النكاح والجماع ومقدماته','الصيد','للرجال: تغطية الرأس ولبس المخيط','للنساء: النقاب والقفازان','من فعل شيئاً ناسياً أو جاهلاً فلا شيء عليه غالباً - اسأل أهل العلم إن شككت']]}
 };
 const UI={
- en:{h1:'Umrah companion',tag:'Tick each step as you go. The duas appear where you say them.',m:'Man',w:'Woman',reset:'Start over',arm:'Tap again to clear all',steps:(d,t)=>`${d} of ${t} steps`,next:'Next - ',done:'Umrah complete',men:'Men',women:'Women',round:'round ',lap:'lap ',
+ en:{h1:'Umrah companion',tag:'Tick each step as you go. The duas appear where you say them.',m:'Man',w:'Woman',reset:'Start over',arm:'Tap again to clear all',steps:(d,t)=>`${d} of ${t} steps`,next:'Next - ',done:'Umrah complete',men:'Men',women:'Women',round:'round ',lap:'lap ',inst:'To use it offline, add it to your home screen: on iPhone open it in Safari, tap Share, then Add to Home Screen. On Android tap ⋮ in Chrome, then Add to Home screen or Install app. Open it once with signal first.',
   foot:'Follows the widely taught Sunni method of Umrah. Some details differ between schools (for example the two rak\'ah before ihram, or how much hair to trim): where your group\'s scholar teaches differently, follow them. Your ticks are saved on this phone only.'},
- ar:{h1:'رفيق العمرة',tag:'ضع علامة على كل خطوة عند أدائها، وتظهر الأدعية في مواضعها.',m:'رجل',w:'امرأة',reset:'البدء من جديد',arm:'اضغط مرة أخرى للمسح',steps:(d,t)=>`${d} من ${t} خطوة`,next:'التالي - ',done:'تمت العمرة',men:'للرجال',women:'للنساء',round:'الشوط ',lap:'الشوط ',
+ ar:{h1:'رفيق العمرة',tag:'ضع علامة على كل خطوة عند أدائها، وتظهر الأدعية في مواضعها.',m:'رجل',w:'امرأة',reset:'البدء من جديد',arm:'اضغط مرة أخرى للمسح',steps:(d,t)=>`${d} من ${t} خطوة`,next:'التالي - ',done:'تمت العمرة',men:'للرجال',women:'للنساء',round:'الشوط ',lap:'الشوط ',inst:'لاستخدامه دون إنترنت أضفه إلى الشاشة الرئيسية: في الآيفون افتحه في سفاري واضغط مشاركة ثم إضافة إلى الشاشة الرئيسية. في أندرويد اضغط ⋮ في كروم ثم إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق. افتحه مرة واحدة مع اتصال بالإنترنت أولاً.',
   foot:'يتبع الطريقة المشهورة لأداء العمرة عند أهل السنة. تختلف بعض التفاصيل بين المذاهب (مثل ركعتي الإحرام أو مقدار التقصير)، فإن علّمك مرشد مجموعتك غير ذلك فاتبعه. تُحفظ علاماتك على هذا الجهاز فقط.'}
 };
 const KEY='umrah-companion-v1';
@@ -384,17 +401,22 @@ seg.forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;save();setG();re
 const setFs=()=>document.documentElement.style.setProperty('--fs',st.fs);
 document.getElementById('fsUp').addEventListener('click',()=>{st.fs=Math.min(1.5,+(st.fs+.1).toFixed(1));setFs();save()});
 document.getElementById('fsDown').addEventListener('click',()=>{st.fs=Math.max(.8,+(st.fs-.1).toFixed(1));setFs();save()});
-const rb=document.getElementById('reset');let armed=null;
-rb.addEventListener('click',()=>{if(armed){clearTimeout(armed);armed=null;st={c:{},tawaf:0,sai:0,g:st.g,fs:st.fs,lang:st.lang,night:st.night,stage:'ihram',passed:{}};save();st.lang=st.lang;rb.textContent=U().reset;renderStages();scrollTo(0,0);return}
- rb.textContent=U().arm;armed=setTimeout(()=>{armed=null;rb.textContent=U().reset},3500)});
+const rb=document.getElementById('reset'),dlg=document.getElementById('dlg');
+const closeD=()=>{dlg.hidden=true;rb.focus()};
+rb.addEventListener('click',()=>{const ar=A();document.getElementById('dlgh').textContent=ar?'البدء من جديد؟':'Start over?';document.getElementById('dlgp').textContent=ar?'سيُمسح كل ما علّمت عليه وعدّاد الطواف والسعي. لا يمكن التراجع عن ذلك.':'This clears every tick and both counters. It can\'t be undone.';document.getElementById('dlgno').textContent=ar?'إلغاء':'Cancel';document.getElementById('dlgyes').textContent=ar?'مسح الكل':'Clear all';dlg.hidden=false;document.getElementById('dlgno').focus()});
+document.getElementById('dlgno').addEventListener('click',closeD);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeD()});
+document.getElementById('dlgyes').addEventListener('click',()=>{st={c:{},tawaf:0,sai:0,g:st.g,fs:st.fs,lang:st.lang,night:st.night,stage:'ihram',passed:{}};save();dlg.hidden=true;renderStages();scrollTo(0,0)});
 const lb=document.querySelectorAll('[data-l]');
 const setL=()=>{const r=document.documentElement;r.lang=st.lang;r.dir=A()?'rtl':'ltr';const u=U();
  lb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.lang));
  document.getElementById('h1').textContent=u.h1;document.getElementById('tag').textContent=u.tag;document.title=u.h1;
  document.getElementById('gm').textContent=u.m;document.getElementById('gw').textContent=u.w;rb.textContent=u.reset;
- document.getElementById('foot1').textContent=u.foot};
+ document.getElementById('foot1').textContent=u.foot;document.getElementById('foot2').textContent=u.inst};
 lb.forEach(b=>b.addEventListener('click',()=>{st.lang=b.dataset.l;save();setL();setN();renderStages()}));
 setG();setFs();setL();setN();renderStages();
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>
