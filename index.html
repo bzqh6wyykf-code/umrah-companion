@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umrah companion</title>
+<meta name="claude:search" content="A step-by-step Umrah guide to use on a phone during the rites. Tick off each step from ihram to cutting the hair, tap a counter for each of the seven tawaf rounds and seven sa'i laps, and read each dua in Arabic with transliteration and meaning at the moment it is said. Includes an optional Madinah section. Marble-white and black with gold, like a pocket prayer booklet with a tasbih counter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, reverent, quick to read in a crowd, one hand on the phone.
+   IDEA: a pocket Umrah booklet bound to a tasbih counter.
+   PICTURE: the tawaf ring - seven beads circling the Kaaba - and the Safa-Marwa track; both are the working counters.
+   COLOUR and TYPE: marble white, kiswa black, kiswa gold; Amiri for Arabic, Figtree for English.
+   LAYOUT: one column, sticky stage chips, each stage a card list; counters large and thumb-height. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#11120f);--card:light-dark(#fff,#1b1c18);--ink:light-dark(#17150f,#f1ede2);--mute:light-dark(#6b665a,#a8a293);--line:light-dark(#e4dfd2,#2d2e28);--gold:light-dark(#94722a,#d6b469);--goldbg:light-dark(#f3ebd8,#2a2516);--kaaba:light-dark(#17150f,#050505);--ok:light-dark(#2f6b4a,#7cc49b);--fs:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16.5px*var(--fs))/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,14px)}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;text-align:right;font-size:calc(27px*var(--fs));line-height:1.9}
+html{scroll-padding-top:68px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px 0 14px}
+.top h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.top p{margin:0;color:var(--mute)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:0 16px;min-height:44px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;font-size:15px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.nav a.done{border-color:var(--ok);color:var(--ok)}
+</style>
+<header class="wrap top">
+  <h1>Umrah companion</h1>
+  <p>Tick each step as you go. The duas appear where you say them.</p>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="meta"><span id="ptext">0 of 0 steps</span><span id="pnext"></span></div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Show steps for">
+      <button data-g="m">Man</button><button data-g="w">Woman</button>
+    </div>
+    <div class="seg" role="group" aria-label="Text size">
+      <button id="fsDown" aria-label="Smaller text">A−</button><button id="fsUp" aria-label="Larger text">A+</button>
+    </div>
+    <button class="btn" id="reset">Start over</button>
+  </div>
+</header>
+<nav class="nav"><div class="wrap"><div class="scroll" id="nav"></div></div></nav>
+
+<style>
+.stage{padding:26px 0 6px}
+.stage h2{font-size:clamp(24px,6vw,30px);line-height:1.1;margin:0 0 4px}
+.stage .sub{color:var(--mute);margin:0 0 14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.row{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.row label{display:flex;gap:12px;align-items:flex-start;flex:1;cursor:pointer}
+.row input{position:absolute;opacity:0;width:1px;height:1px}
+.tick{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin-top:1px}
+.tick svg{width:16px;height:16px;opacity:0}
+input:checked+.tick{background:var(--gold)}
+input:checked+.tick svg{opacity:1}
+.row b{display:block;font-weight:600;line-height:1.35}
+.row small{display:block;color:var(--mute);font-size:calc(14.5px*var(--fs));margin-top:3px}
+.item.on b{text-decoration:line-through;text-decoration-color:var(--gold);color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--gold);background:var(--goldbg);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.dua{border-top:1px dashed var(--line);padding:12px 16px 16px;background:linear-gradient(var(--goldbg),transparent 70%)}
+.dua .ar{margin:0 0 6px}
+.dua .tr{font-style:italic;margin:0 0 6px}
+.dua .mn{color:var(--mute);margin:0;font-size:calc(15px*var(--fs))}
+.dua .x{font-size:13px;font-weight:600;color:var(--gold);margin:0 0 4px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:0 0 10px}
+.info summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.info ul{margin:0 0 14px;padding-left:20px}.info li{margin:4px 0}
+</style>
+<main class="wrap" id="stages"></main>
+
+<style>
+.counter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:4px 0 14px}
+.ring{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:0 auto}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.ring .num strong{font-size:clamp(40px,13vw,56px);line-height:1;color:#f1ede2}
+.ring .num span{font-size:13px;color:#d6b469;margin-top:4px}
+.bead{transition:fill .3s}
+.bead.now{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.go{display:block;width:100%;min-height:64px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-size:calc(19px*var(--fs));font-weight:700;margin-top:16px}
+.go[disabled]{opacity:.45}
+.sub2{display:flex;justify-content:space-between;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.sub2 .btn{min-height:44px}
+.now-box{margin-top:14px}
+.now-box h3{font-size:calc(17px*var(--fs));margin:0 0 8px}
+.now-box ol{margin:0 0 10px;padding-left:20px}.now-box li{margin:6px 0}
+.done-msg{background:var(--goldbg);border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:600}
+.track{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:6px 0 4px}
+.hill{width:72px;height:72px;border-radius:14px;background:var(--goldbg);display:grid;place-content:center;text-align:center;font-weight:700;border:2px solid transparent}
+.hill.here{border-color:var(--gold);background:var(--gold);color:var(--bg)}
+.hill small{display:block;font-weight:500;font-size:12px}
+.lane{position:relative;height:14px;border-radius:7px;background:var(--line)}
+.lane .green{position:absolute;left:38%;width:24%;top:0;bottom:0;background:#3aa86b;border-radius:3px;opacity:.85}
+.lane .arrow{position:absolute;top:-28px;left:0;right:0;text-align:center;font-weight:700;color:var(--gold);font-size:15px;white-space:nowrap}
+.laps{display:flex;gap:6px;justify-content:center;margin:14px 0 0;flex-wrap:wrap}
+.laps i{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:600}
+.laps i.f{background:var(--gold);color:var(--bg)}
+.laps i.c{outline:3px solid var(--goldbg);outline-offset:2px}
+footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
+</style>
+<footer class="wrap" id="foot">
+  <p>Follows the widely taught Sunni method of Umrah. Some details differ between schools (for example the two rak'ah before ihram, or how much hair to trim): where your group's scholar teaches differently, follow them. Your ticks are saved on this phone only.</p>
+</footer>
+
+<script>
+{
+const D={
+ talbiyah:{ar:'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',tr:'Labbayk Allāhumma labbayk, labbayka lā sharīka laka labbayk, inna l-ḥamda wa n-niʿmata laka wa l-mulk, lā sharīka lak.',mn:'Here I am, O Allah, here I am. Here I am, You have no partner, here I am. All praise and blessing are Yours, and all sovereignty. You have no partner.',x:'Repeat often until you begin tawaf. Men aloud, women quietly.'},
+ niyyah:{ar:'لَبَّيْكَ اللَّهُمَّ عُمْرَةً',tr:'Labbayk Allāhumma ʿumrah.',mn:'Here I am, O Allah, for Umrah.',x:'Say once at the miqat to enter ihram',alt:'Also said as لَبَّيْكَ اللَّهُمَّ بِعُمْرَةٍ (Labbayk Allāhumma bi-ʿumrah). The intention itself is in the heart, so your own language is fine too.'},
+ shart:{ar:'اللَّهُمَّ مَحِلِّي حَيْثُ حَبَسْتَنِي',tr:'Allāhumma maḥillī ḥaythu ḥabastanī.',mn:'O Allah, my place of leaving ihram is wherever You hold me back.',x:'Optional - only if you fear illness or something stopping you'},
+ enter:{ar:'أَعُوذُ بِاللَّهِ الْعَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',tr:'Aʿūdhu billāhi l-ʿaẓīm, wa biwajhihi l-karīm, wa sulṭānihi l-qadīm, mina sh-shayṭāni r-rajīm. Bismillāh, waṣ-ṣalātu was-salāmu ʿalā rasūlillāh. Allāhumma ftaḥ lī abwāba raḥmatik.',mn:'I seek refuge in Allah the Mighty, in His noble Face and His eternal authority, from the accursed devil. In the name of Allah, and blessings and peace on the Messenger of Allah. O Allah, open for me the gates of Your mercy.',x:'Step in with your right foot'},
+ bism:{ar:'بِسْمِ اللَّهِ، اللَّهُ أَكْبَرُ',tr:'Bismillāh, Allāhu akbar.',mn:'In the name of Allah, Allah is the Greatest.',x:'Facing the Black Stone, touch, kiss or raise your right hand towards it'},
+ takbir:{ar:'اللَّهُ أَكْبَرُ',tr:'Allāhu akbar.',mn:'Allah is the Greatest.',x:'Point your right hand at the Black Stone as you pass the line'},
+ rabbana:{ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',tr:'Rabbanā ātinā fi d-dunyā ḥasanah, wa fi l-ākhirati ḥasanah, wa qinā ʿadhāba n-nār.',mn:'Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.',x:'Between the Yemeni corner and the Black Stone'},
+ maqam:{ar:'وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى',tr:'Wattakhidhū min maqāmi Ibrāhīma muṣallā.',mn:'And take the station of Ibrahim as a place of prayer. (2:125)',x:'Recite as you walk towards Maqam Ibrahim'},
+ safaAyah:{ar:'إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ ۖ فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَن يَطَّوَّفَ بِهِمَا ۚ وَمَن تَطَوَّعَ خَيْرًا فَإِنَّ اللَّهَ شَاكِرٌ عَلِيمٌ. أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ',tr:'Inna ṣ-Ṣafā wa l-Marwata min shaʿā\'iri llāh, fa man ḥajja l-bayta awi ʿtamara fa lā junāḥa ʿalayhi an yaṭṭawwafa bihimā, wa man taṭawwaʿa khayran fa inna llāha shākirun ʿalīm. Abda\'u bimā bada\'a llāhu bih.',mn:'Indeed Safa and Marwa are among the symbols of Allah. So whoever performs Hajj or Umrah, there is no blame on him for walking between them, and whoever does good voluntarily, Allah is Appreciative, All-Knowing (2:158). I begin with what Allah began with.',x:'Only once - as you approach Safa at the very start'},
+ hill:{ar:'اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ. لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ',tr:'Allāhu akbar, Allāhu akbar, Allāhu akbar. Lā ilāha illa llāhu waḥdahu lā sharīka lah, lahu l-mulku wa lahu l-ḥamd, wa huwa ʿalā kulli shay\'in qadīr. Lā ilāha illa llāhu waḥdah, anjaza waʿdah, wa naṣara ʿabdah, wa hazama l-aḥzāba waḥdah.',mn:'Allah is the Greatest (×3). None has the right to be worshipped but Allah alone, without partner; His is the dominion and His the praise, and He has power over all things. None has the right to be worshipped but Allah alone; He fulfilled His promise, helped His servant, and alone defeated the confederates.',x:'Face the Kaaba, raise your hands. Say it 3 times, making your own dua in between',alt:'Some narrations add يُحْيِي وَيُمِيتُ (yuḥyī wa yumīt - He gives life and causes death) after وَلَهُ الْحَمْدُ. Either version is fine.'},
+ between:{ar:'رَبِّ اغْفِرْ وَارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَكْرَمُ',tr:'Rabbi ghfir warḥam, innaka anta l-aʿazzu l-akram.',mn:'My Lord, forgive and have mercy, You are the Most Mighty, the Most Generous.',x:'Reported from Ibn Masʿud and Ibn ʿUmar during sa\'i - any dua is fine'},
+ salam:{ar:'السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ. السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ. السَّلَامُ عَلَيْكَ يَا عُمَرُ',tr:'As-salāmu ʿalayka yā Rasūlallāh. As-salāmu ʿalayka yā Abā Bakr. As-salāmu ʿalayka yā ʿUmar.',mn:'Peace be upon you, O Messenger of Allah. Peace be upon you, O Abu Bakr. Peace be upon you, O ʿUmar.',x:'Facing the grave, one line each as you pass. Face the qibla when you make dua'},
+ exit:{ar:'بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ',tr:'Bismillāh, waṣ-ṣalātu was-salāmu ʿalā rasūlillāh. Allāhumma innī as\'aluka min faḍlik.',mn:'In the name of Allah, and blessings and peace on the Messenger of Allah. O Allah, I ask You of Your bounty.',x:'Step out with your left foot'}
+};
+const S=[
+ {id:'ihram',n:'Ihram',sub:'Before and at the miqat',items:[
+  {id:'ghusl',t:'Ghusl (or at least wudu), trim nails and hair',d:'Do this before ihram - cutting hair and nails is not allowed once you are in it.'},
+  {id:'perf',t:'Perfume your body, not your clothes',g:'m',d:'Before the intention only. No perfume after you enter ihram.'},
+  {id:'clothes',t:'Put on the two white ihram sheets',g:'m',d:'Nothing sewn to the body\'s shape, no head covering, sandals that leave the ankle and top of the foot open.'},
+  {id:'clothesw',t:'Wear ordinary loose, modest clothes',g:'w',d:'Any colour. Do not wear a niqab or gloves while in ihram - lower your scarf over your face near non-mahram men if you wish.'},
+  {id:'pray',t:'Pray before the intention',d:'If a fard prayer is due, make your intention after it. Otherwise many pray two rak\'ah.'},
+  {id:'niyyah',t:'Make the intention at the miqat',d:'On a plane, be dressed before take-off or in the air, and say it when the crew announces the miqat.',duas:['niyyah','shart']},
+  {id:'talb',t:'Begin the talbiyah',duas:['talbiyah']}
+ ],info:{h:'While in ihram, avoid',l:['Cutting hair or nails','Perfume on body, clothes or food','Marriage contracts and intimacy','Hunting','Men: covering the head, sewn-to-shape clothes','Women: niqab and gloves','If you forget or don\'t know, there is usually no penalty - ask your scholar if unsure']}},
+ {id:'haram',n:'Enter Haram',sub:'Arriving at Masjid al-Haram',items:[
+  {id:'wudu',t:'Be in wudu',d:'Wudu is required for tawaf.'},
+  {id:'enter',t:'Enter with your right foot',duas:['enter']},
+  {id:'sight',t:'First sight of the Kaaba - make dua',d:'There is no fixed wording here. Ask Allah for whatever you need, in any language.'},
+  {id:'nwt',t:'Make the intention for tawaf in your heart'},
+  {id:'stoptalb',t:'Stop the talbiyah as you start tawaf'}
+ ]},
+ {id:'tawaf',n:'Tawaf',sub:'Seven rounds, Kaaba on your left',items:[
+  {id:'idtiba',t:'Uncover your right shoulder (idtiba\')',g:'m',d:'Pass the sheet under your right arm and over your left shoulder. Tawaf only.'},
+  {id:'line',t:'Stand in line with the Black Stone',d:'The green light on the mosque wall marks the starting line. Face the Black Stone.',duas:['bism']}
+ ],counter:'tawaf'},
+ {id:'after',n:'After tawaf',sub:'Maqam Ibrahim and Zamzam',items:[
+  {id:'cover',t:'Cover your right shoulder again',g:'m'},
+  {id:'maqam',t:'Walk towards Maqam Ibrahim',duas:['maqam']},
+  {id:'rakah',t:'Pray two rak\'ah behind the Maqam',d:'Anywhere in the mosque is fine if it\'s crowded. 1st rak\'ah: Al-Kafirun. 2nd rak\'ah: Al-Ikhlas.'},
+  {id:'zamzam',t:'Drink Zamzam',d:'Drink your fill and make dua - pouring a little on your head is also sunnah.'},
+  {id:'multazam',t:'Multazam - make dua at the Kaaba wall if you can',d:'Optional. The Multazam is the wall between the Black Stone and the Kaaba door: press your chest, cheek and arms to it and make dua. Skip it if it\'s crowded.'},
+  {id:'stone2',t:'Touch the Black Stone again if easy',d:'Optional. Skip it if it\'s crowded and head to Safa.'}
+ ]},
+ {id:'sai',n:'Sa\'i',sub:'Seven laps, starting at Safa',items:[
+  {id:'safaAyah',t:'Approach Safa',duas:['safaAyah']},
+  {id:'safaTop',t:'On Safa: face the Kaaba and make dhikr',duas:['hill']}
+ ],counter:'sai'},
+ {id:'hair',n:'Hair',sub:'Leaving ihram',items:[
+  {id:'shave',t:'Shave the whole head, or trim from all over it',g:'m',d:'Shaving is better. A trim must cover the whole head, not a few strands.'},
+  {id:'trim',t:'Cut a fingertip length from the ends of your hair',g:'w',d:'Gather the hair and cut about 2 cm. Do this in private.'},
+  {id:'exit',t:'Leave the mosque with your left foot',duas:['exit']},
+  {id:'fin',t:'Umrah complete - alhamdulillah',d:'All ihram restrictions are now lifted.'}
+ ]},
+ {id:'madinah',n:'Madinah',sub:'Optional - not part of Umrah, but of great value',opt:1,items:[
+  {id:'nabawi',t:'Pray in Masjid an-Nabawi',d:'The Prophet ﷺ said one prayer in his mosque is better than a thousand elsewhere, except Masjid al-Haram (Bukhari, Muslim). Enter with your right foot.',duas:['enter']},
+  {id:'salamp',t:'Send salam on the Prophet ﷺ, Abu Bakr and ʿUmar',duas:['salam']},
+  {id:'rawdah',t:'Pray in the Rawdah if you can',d:'Entry is by booked slot, currently through the Nusuk app - check before you go.'},
+  {id:'quba',t:'Pray two rak\'ah in Masjid Quba',d:'Make wudu where you are staying, then go and pray there. The Prophet ﷺ said this carries the reward of an Umrah (Ibn Majah).'}
+ ]}
+];
+const KEY='umrah-companion-v1';
+let st={c:{},tawaf:0,sai:0,g:'m',fs:1};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const tickSvg='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--bg)"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const dua=k=>{const d=D[k];return `<div class="dua"><p class="x">${d.x}</p><p class="ar" lang="ar">${d.ar}</p><p class="tr">${d.tr}</p><p class="mn">${d.mn}</p>${d.alt?`<p class="mn" style="margin-top:8px;font-size:14px">${d.alt}</p>`:''}</div>`};
+const vis=i=>!i.g||i.g===st.g;
+const items=s=>s.items.filter(vis);
+
+const tawafHTML=()=>`<div class="counter" id="tw">
+ <div class="ring" aria-hidden="true"><svg viewBox="0 0 300 300" id="twsvg"></svg><div class="num"><strong id="twn"></strong><span id="twl"></span></div></div>
+ <button class="go" id="twgo"></button>
+ <div class="sub2"><button class="btn" id="twundo">Undo last round</button><span style="color:var(--mute);font-size:14px">Unsure of the count? Take the lower number.</span></div>
+ <div id="twnow"></div></div>`;
+const saiHTML=()=>`<div class="counter" id="sa">
+ <div class="track"><div class="hill" id="hs">Safa<small>start</small></div><div class="lane"><div class="green"></div><div class="arrow" id="sarrow"></div></div><div class="hill" id="hm">Marwa<small>finish</small></div></div>
+ <div class="laps" id="laps"></div>
+ <button class="go" id="sago"></button>
+ <div class="sub2"><button class="btn" id="saundo">Undo last lap</button><span style="color:var(--mute);font-size:14px">Safa → Marwa is lap 1. You finish on Marwa.</span></div>
+ <div id="sanow"></div></div>`;
+
+function renderStages(){
+ document.getElementById('stages').innerHTML=S.map((s,si)=>`<section class="stage" id="${s.id}">
+  <h2>${si+1}. ${s.n}</h2><p class="sub">${s.sub}</p>
+  ${items(s).map(i=>`<div class="item${st.c[i.id]?' on':''}" data-i="${i.id}"><div class="row"><label><input type="checkbox" data-c="${i.id}"${st.c[i.id]?' checked':''}><span class="tick">${tickSvg}</span><span><b>${i.t}${i.g?`<span class="tag">${i.g==='m'?'Men':'Women'}</span>`:''}</b>${i.d?`<small>${i.d}</small>`:''}</span></label></div>${(i.duas||[]).map(dua).join('')}</div>`).join('')}
+  ${s.counter==='tawaf'?tawafHTML():''}${s.counter==='sai'?saiHTML():''}
+  ${s.info?`<details class="info"><summary>${s.info.h}</summary><ul>${s.info.l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}
+ </section>`).join('');
+ bindCounters();drawTawaf();drawSai();progress();
+}
+
+function drawTawaf(){
+ const svg=document.getElementById('twsvg');if(!svg)return;
+ const n=st.tawaf;let h=`<circle cx="150" cy="150" r="118" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 6"/>`;
+ h+=`<rect x="92" y="92" width="116" height="116" rx="6" fill="var(--kaaba)"/><rect x="92" y="118" width="116" height="10" fill="#c9a24e"/><rect x="92" y="200" width="116" height="8" rx="0" fill="#2a2a2a"/>`;
+ for(let i=0;i<7;i++){const a=(-90+i*360/7)*Math.PI/180,x=150+118*Math.cos(-a+Math.PI),y=150+118*Math.sin(a);
+  const cls=i<n?'bead':i===n?'bead now':'bead';
+  h+=`<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="${i<n?'var(--gold)':'var(--card)'}" stroke="var(--gold)" stroke-width="3"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="${i<n?'var(--bg)':'var(--ink)'}" font-family="Figtree,sans-serif">${i+1}</text>`;}
+ svg.innerHTML=h;
+ document.getElementById('twn').textContent=n>=7?'7/7':`${n+1}`;
+ document.getElementById('twl').textContent=n>=7?'complete':'current round';
+ const go=document.getElementById('twgo');go.disabled=n>=7;go.textContent=n>=7?'Tawaf complete':`Round ${n+1} done - back at the Black Stone`;
+ const r=n+1,men=st.g==='m';
+ document.getElementById('twnow').innerHTML=n>=7
+  ?`<div class="done-msg">Seven rounds done.${men?' Cover your right shoulder,':''} then head to Maqam Ibrahim.</div>`
+  :`<div class="now-box"><h3>Round ${r}</h3><ol>
+   <li>${r===1?'Start':'Pass'} the Black Stone line facing it, raise your right hand.</li>
+   ${men?`<li>${r<=3?'<b>Ramal</b> this round: brisk short steps, if the crowd allows.':'Walk normally this round.'}</li>`:''}
+   <li>Make any dua, dhikr or Quran you like - there's no set dua per round.</li>
+   <li>At the Yemeni corner: touch it with your right hand if easy. Don't point or kiss.</li>
+  </ol></div>${dua(r===1?'bism':'takbir')}${dua('rabbana')}`;
+}
+
+function drawSai(){
+ const L=document.getElementById('laps');if(!L)return;const n=st.sai,men=st.g==='m';
+ L.innerHTML=[...Array(7)].map((_,i)=>`<i class="${i<n?'f':''}${i===n?' c':''}">${i+1}</i>`).join('');
+ const onSafa=n%2===0;
+ document.getElementById('hs').classList.toggle('here',onSafa&&n<7);
+ document.getElementById('hm').classList.toggle('here',!onSafa||n>=7);
+ document.getElementById('sarrow').textContent=n>=7?'Done':onSafa?'Lap '+(n+1)+' →':'← Lap '+(n+1);
+ const go=document.getElementById('sago');go.disabled=n>=7;go.textContent=n>=7?'Sa\'i complete':`Lap ${n+1} done - reached ${onSafa?'Marwa':'Safa'}`;
+ document.getElementById('sanow').innerHTML=n>=7
+  ?`<div class="done-msg">Seven laps done, finishing on Marwa. Now cut your hair.</div>`
+  :`<div class="now-box"><h3>Lap ${n+1}: ${onSafa?'Safa → Marwa':'Marwa → Safa'}</h3><ol>
+   ${n>0?`<li>You're on <b>${onSafa?'Safa':'Marwa'}</b>: face the Kaaba, raise your hands and say the dhikr below 3 times, with dua between.</li>`:'<li>Say the Safa dhikr above before you set off.</li>'}
+   <li>${men?'Between the green lights, <b>jog</b>. Walk the rest.':'Walk at a normal pace the whole way, including between the green lights.'}</li>
+   <li>Make any dua as you walk.</li></ol></div>${n>0?dua('hill'):''}${dua('between')}`;
+}
+
+function bindCounters(){
+ const on=(id,f)=>{const e=document.getElementById(id);if(e)e.addEventListener('click',f)};
+ on('twgo',()=>{if(st.tawaf<7){st.tawaf++;save();drawTawaf();progress()}});
+ on('twundo',()=>{if(st.tawaf>0){st.tawaf--;save();drawTawaf();progress()}});
+ on('sago',()=>{if(st.sai<7){st.sai++;save();drawSai();progress()}});
+ on('saundo',()=>{if(st.sai>0){st.sai--;save();drawSai();progress()}});
+}
+
+function progress(){
+ let tot=0,done=0,next='';
+ S.forEach(s=>{let sd=0,stot=0;items(s).forEach(i=>{stot++;if(st.c[i.id])sd++;else if(!next&&!s.opt)next=s.n+': '+i.t});
+  if(s.counter){stot+=7;sd+=st[s.counter];if(st[s.counter]<7&&!next)next=s.n+': '+(s.counter==='tawaf'?'round ':'lap ')+(st[s.counter]+1)}
+  s._d=sd===stot;if(!s.opt){tot+=stot;done+=sd}});
+ document.getElementById('pbar').style.width=(done/tot*100)+'%';
+ document.getElementById('ptext').textContent=`${done} of ${tot} steps`;
+ document.getElementById('pnext').textContent=next?'Next - '+next:'Umrah complete';
+ document.getElementById('nav').innerHTML=S.map(s=>`<a href="#${s.id}" class="${s._d?'done':''}">${s._d?'✓ ':''}${s.n}</a>`).join('');
+}
+
+document.getElementById('stages').addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;st.c[id]=e.target.checked;
+ e.target.closest('.item').classList.toggle('on',e.target.checked);save();progress()});
+const seg=document.querySelectorAll('[data-g]');
+const setG=()=>seg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.g));
+seg.forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;save();setG();renderStages()}));
+const setFs=()=>document.documentElement.style.setProperty('--fs',st.fs);
+document.getElementById('fsUp').addEventListener('click',()=>{st.fs=Math.min(1.5,+(st.fs+.1).toFixed(1));setFs();save()});
+document.getElementById('fsDown').addEventListener('click',()=>{st.fs=Math.max(.8,+(st.fs-.1).toFixed(1));setFs();save()});
+const rb=document.getElementById('reset');let armed=null;
+rb.addEventListener('click',()=>{if(armed){clearTimeout(armed);armed=null;st={c:{},tawaf:0,sai:0,g:st.g,fs:st.fs};save();rb.textContent='Start over';renderStages();scrollTo(0,0);return}
+ rb.textContent='Tap again to clear all';armed=setTimeout(()=>{armed=null;rb.textContent='Start over'},3500)});
+setG();setFs();renderStages();
+}
+</script>
+</body>
+</html>
