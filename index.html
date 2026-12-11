@@ -57,7 +57,7 @@ html{scroll-padding-top:68px}
 .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav .scroll{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:10px 0 8px}
+.nav .scroll{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;padding:10px 0 8px}
 .nav button{border:0;background:none;padding:2px 0;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mute)}
 .nav .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);transition:background .2s,border-color .2s}
 .nav .lb{font-size:min(calc(11.5px*var(--fs)),13px);line-height:1.15;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -66,6 +66,8 @@ html{scroll-padding-top:68px}
 .nav button.cur .lb{color:var(--ink)}
 @media(min-width:600px){.nav .lb{font-size:13px}.nav .dot{width:34px;height:34px}}
 @media(max-width:350px){.nav .lb{font-size:10.5px}.nav .dot{width:28px;height:28px}}
+.nav .prepb .dot{border-style:dashed}.nav .prepb .dot .ic{width:16px;height:16px}
+.item+h3.grp,h3.grp{font-size:calc(14px*var(--fs));color:var(--gtx);margin:18px 0 6px;font-weight:700}
 .madl{display:block;text-align:center;font-size:13px;color:var(--mute);padding:0 0 6px;background:none;border:0;width:100%;min-height:32px}
 .madl.cur{color:var(--ink);font-weight:700}
 .stnav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin:18px 0 8px}
@@ -175,6 +177,7 @@ footer .btn{color:var(--ink);margin-bottom:12px}
 .dlg h3{margin:0 0 6px;font-size:19px}.dlg p{margin:0 0 16px;color:var(--mute)}
 .dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dlg button{min-height:52px;border-radius:12px;font-weight:700;font-size:16px}
 .dlg .no{border:1px solid var(--line);background:var(--card)}.dlg .yes{border:0;background:#b3261e;color:#fff}
+#gdlg{z-index:50}#gdlg .gp{border:0;background:var(--ink);color:var(--bg);padding:10px 0;line-height:1.35}#gdlg .gp span{font-weight:600;font-size:15px}
 .inst{margin-top:12px}
 :root.no-tr .tr,:root.no-mn .mn{display:none}
 :root{--tb:calc(60px + env(safe-area-inset-bottom))}
@@ -257,6 +260,7 @@ body:not(.vd) #duav{display:none}
 .dc .nt{font-size:calc(14px*var(--fs));color:var(--mute);margin:4px 0 0}
 .empty{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
 </style>
+<div class="dlg" id="gdlg" hidden role="dialog" aria-modal="true" aria-labelledby="gdlgh"><div><h3 id="gdlgh">Are you a man or a woman?<br><span lang="ar" dir="rtl">رجل أم امرأة؟</span></h3><p>This shows the right steps for you. You can change it in Settings.<br><span lang="ar" dir="rtl">لعرض الخطوات المناسبة لك، ويمكنك تغييره من الإعدادات.</span></p><div class="row2"><button class="gp" data-gp="m">Man<br><span lang="ar">رجل</span></button><button class="gp" data-gp="w">Woman<br><span lang="ar">امرأة</span></button></div></div></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgh"><div><h3 id="dlgh">Start over?</h3><p id="dlgp"></p><div class="row2"><button class="no" id="dlgno">Cancel</button><button class="yes" id="dlgyes">Clear all</button></div></div></div>
 <footer class="wrap" id="foot">
   <button class="btn" id="madl" data-go="madinah" style="margin-bottom:14px"></button>
@@ -282,32 +286,60 @@ const D={
  exit:{ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ',tr:'Allāhumma innī asʾaluka min faḍlik.',mn:'O Allah, I ask You of Your bounty.',x:'Step out with your left foot.'}
 };
 const S=[
+ {id:'prep',n:'Get ready',sub:'Optional. What to pack and how to prepare.',opt:1,items:[
+  {id:'pk_pass',h:0,t:'Passport'},
+  {id:'pk_med',t:'Any medicine you need'},
+  {id:'pk_note',t:'Notebook and pen'},
+  {id:'pk_shoe',t:'Comfortable trainers',g:'w',d:'You will walk a lot.'},
+  {id:'pk_shoem',t:'Comfortable trainers',g:'m',d:'You will walk a lot. In ihram, men wear sandals that show the heel and the top of the foot. Trainers are fine before and after ihram.'},
+  {id:'pk_phone',t:'Unlocked phone',d:'So you can use a local SIM or eSIM.'},
+  {id:'pk_head',t:'Headphones'},
+  {id:'pk_charge',t:'Chargers for your phone and other devices'},
+  {id:'pk_prayw',t:'Prayer clothes',g:'w'},
+  {id:'pk_ihm',t:'Ihram sheets',g:'m',d:'Unscented. Wash them with water only.'},
+  {id:'pk_ihw',t:'Clothes for ihram',g:'w',d:'Unscented. Wash them with water only.'},
+  {id:'pk_soap',t:'Unscented soap and deodorant',d:'Scented soap, shampoo, deodorant and wipes are not allowed in ihram.'},
+  {id:'pk_sun',t:'Sunscreen',d:'Unscented only while you are in ihram.'},
+  {id:'pk_water',t:'Water bottle',d:'So you can keep refilling it with Zamzam.'},
+  {id:'pk_ins',h:1,t:'Travel insurance'},
+  {id:'pk_tooth',t:'Toothbrush and toothpaste'},
+  {id:'pk_shamp',t:'Shampoo and conditioner',d:'Unscented only while you are in ihram.'},
+  {id:'pk_cash',t:'Cash to spend and to give in charity'},
+  {id:'pk_card',t:'A bank card'},
+  {id:'pk_power',t:'Power bank'},
+  {id:'pk_socksw',t:'Socks for a comfortable tawaf',g:'w'},
+  {id:'pk_socksm',t:'Socks',g:'m',d:'For after ihram only. Men cannot wear socks in ihram.'},
+  {id:'pk_sung',h:2,t:'Sunglasses'},
+  {id:'pk_duas',t:'Get your dua list ready',d:'Add your own duas and the names of people to pray for in My duas.'},
+  {id:'pk_san',t:'Hand sanitiser',d:'Unscented only while you are in ihram.'}
+ ]},
  {id:'ihram',n:'Ihram',sub:'Before and at the miqat',items:[
   {id:'ghusl',t:'Take a full bath (ghusl), or at least make wudu. Cut your nails and hair.',d:'Do this before ihram. Once you are in ihram, you cannot cut hair or nails.'},
   {id:'perf',t:'Before ihram, put attar on your head and beard',g:'m',d:'Do this where you stay, before you travel and before ihram. Keep it off the ihram cloth. In ihram, no perfume at all.'},
   {id:'clothes',t:'Put on the two white ihram sheets',g:'m',d:'No clothes sewn to fit the body. Nothing on your head. Wear sandals that show your heel and the top of your foot.'},
-  {id:'clothesw',t:'Wear your normal loose, modest clothes',g:'w',d:'Any colour is fine. Do not wear a niqab or gloves in ihram. You may lower your scarf over your face near men who are not family.'},
+  {id:'clothesw',t:'Wear your normal loose, modest clothes',g:'w',d:'Any colour is fine. Do not wear a niqab or gloves in ihram. You may lower your scarf over your face near men who are not family. Scented make-up, creams and lipstick are not allowed in ihram.'},
   {id:'pray',t:'Pray before you make your intention',d:'If a fard prayer is due, pray it first, then make your intention. If not, many people pray two rak\'ah.'},
   {id:'niyyah',t:'Make your intention at the miqat',d:'On a plane, put on ihram before take-off or on the flight. Make your intention when the crew says you are at the miqat.',duas:['niyyah','shart']},
   {id:'talb',t:'Start the talbiyah',duas:['talbiyah']}
- ],info:{h:'Things you must not do in ihram',l:['Cut your hair or nails','Use perfume on your body, clothes or food','Get married, or be intimate with your spouse','Hunt','Men: cover your head, or wear sewn clothes','Women: wear a niqab or gloves','If you forgot or did not know, there is often no penalty. Ask a scholar if you are not sure.']}},
+ ],info:{h:'Things you must not do in ihram',l:['Cut your hair or nails','Use perfume on your body, clothes or food','Use anything scented: soap, shampoo, deodorant, wet wipes, lotion or sanitiser. Unscented is fine.','Argue, fight or sin','Get married or arrange a marriage for someone, or be intimate with your spouse','Hunt','Men: cover your head, or wear sewn clothes','Women: wear a niqab or gloves','If you forgot or did not know, there is often no penalty. Ask a scholar if you are not sure.']}},
  {id:'haram',n:'Enter Haram',sub:'When you get to Masjid al-Haram',items:[
   {id:'plane',t:'Turn on airplane mode',d:'Then no calls or messages come in. This app still works with no signal.'},
   {id:'wudu',t:'Be in wudu',d:'You must have wudu for tawaf.'},
   {id:'enter',t:'Step in with your right foot',duas:['enter']},
   {id:'sight',t:'Make dua when you first see the Kaaba',d:'There is no set dua here. Ask Allah for what you need, in any language.'},
   {id:'nwt',t:'Make the intention for tawaf in your heart'},
-  {id:'stoptalb',t:'Stop the talbiyah when tawaf starts'}
+  {id:'stoptalb',t:'Stop the talbiyah when tawaf starts'},
+  {id:'lostp',t:'Do not pick up lost items in the Haram',d:'Only pick something up to hand it in to lost property (Bukhari, Muslim).'}
  ]},
  {id:'tawaf',n:'Tawaf',sub:'Seven rounds, with the Kaaba on your left',items:[
   {id:'idtiba',t:'Show your right shoulder. This is called idtiba.',g:'m',d:'Put the middle of the top sheet under your right arm. Put both ends over your left shoulder. Do this for tawaf only.'},
   {id:'line',t:'Stand in line with the Black Stone',d:'A green light on the mosque wall shows the start line. Face the Black Stone.'}
- ],counter:'tawaf'},
+ ],counter:'tawaf',info:{h:'If something happens during tawaf',l:['If the prayer starts, pray with everyone, then carry on tawaf from where you stopped. Your round count stays as it is.',{g:'m',t:'Men: cover your right shoulder for the prayer (Bukhari). Uncover it again when you go back to tawaf.'},'If you lose your wudu during tawaf, leave, make wudu, then come back and carry on from where you stopped. Some scholars say to start the tawaf again, so ask your group\'s scholar if you can.']}},
  {id:'after',n:'Maqam',sub:'Pray at Maqam Ibrahim, then drink Zamzam',items:[
   {id:'cover',t:'Cover your right shoulder again',g:'m'},
   {id:'maqam',t:'Walk to Maqam Ibrahim',duas:['maqam']},
   {id:'rakah',t:'Pray two rak\'ah behind the Maqam',d:'If it is busy, anywhere in the mosque is fine. In the first rak\'ah, read Al-Kafirun. In the second, read Al-Ikhlas.'},
-  {id:'zamzam',t:'Drink Zamzam water',d:'Drink as much as you like and make dua. It is also sunnah to pour a little on your head.'},
+  {id:'zamzam',t:'Drink Zamzam water',d:'Drink as much as you like and make dua. The Prophet ﷺ said Zamzam is for whatever it is drunk for (Ibn Majah). It is also sunnah to pour a little on your head.'},
   {id:'multazam',t:'If you can, make dua at the Multazam',d:'This is optional. The Multazam is the wall between the Black Stone and the Kaaba door. Press your chest, cheek and arms to it and make dua. Skip it if it is too busy.'},
   {id:'stone2',t:'Touch the Black Stone again if it is easy',d:'This is optional. If it is busy, skip it and go to Safa.'}
  ]},
@@ -315,7 +347,7 @@ const S=[
   {id:'safaAyah',t:'Walk up to Safa',duas:['safaAyah']},
   {id:'safaTop',t:'On Safa, face the Kaaba and praise Allah',duas:['hill']}
  ]},
- {id:'sai',n:'Sa\'i',sub:'Seven laps between Safa and Marwa',items:[],counter:'sai'},
+ {id:'sai',n:'Sa\'i',sub:'Seven laps between Safa and Marwa',items:[],counter:'sai',info:{h:'Wudu in sa\'i',l:['In sa\'i you do not need wudu, so you can carry on if you lose it.']}},
  {id:'hair',n:'Hair',sub:'Coming out of ihram',items:[
   {id:'shave',t:'Shave your whole head, or cut hair from all over it',g:'m',d:'Shaving is better. If you cut, cut from the whole head, not just a few hairs.'},
   {id:'trim',t:'Cut a fingertip length from the ends of your hair',g:'w',d:'Hold your hair together and cut about 2 cm. Do this in private.'},
@@ -343,12 +375,38 @@ const AR={
   between:{x:'ثبت عن ابن مسعود وابن عمر في السعي - ويجوز أي دعاء'},
   salam:{x:'مستقبلاً القبر، سطراً لكل منهم. واستقبل القبلة عند الدعاء'},
   exit:{x:'قدّم رجلك اليسرى عند الخروج'}},
- stages:{ihram:['الإحرام','قبل الميقات وعنده'],haram:['دخول الحرم','عند الوصول إلى المسجد الحرام'],tawaf:['الطواف','سبعة أشواط، والكعبة عن يسارك'],after:['المقام','الصلاة عند مقام إبراهيم ثم زمزم'],safa:['الصفا','قبل أن تبدأ الأشواط'],sai:['السعي','سبعة أشواط بين الصفا والمروة'],hair:['الحلق','التحلل من الإحرام'],madinah:['المدينة','اختياري - ليس من العمرة، لكن فيه فضل عظيم']},
+ stages:{prep:['الاستعداد','اختياري. ما تحمله وكيف تستعد.'],ihram:['الإحرام','قبل الميقات وعنده'],haram:['دخول الحرم','عند الوصول إلى المسجد الحرام'],tawaf:['الطواف','سبعة أشواط، والكعبة عن يسارك'],after:['المقام','الصلاة عند مقام إبراهيم ثم زمزم'],safa:['الصفا','قبل أن تبدأ الأشواط'],sai:['السعي','سبعة أشواط بين الصفا والمروة'],hair:['الحلق','التحلل من الإحرام'],madinah:['المدينة','اختياري - ليس من العمرة، لكن فيه فضل عظيم']},
  items:{
+  pk_pass:['جواز السفر'],
+  pk_med:['أدويتك التي تحتاجها'],
+  pk_note:['دفتر وقلم'],
+  pk_shoe:['حذاء رياضي مريح','ستمشين كثيراً.'],
+  pk_shoem:['حذاء رياضي مريح','ستمشي كثيراً. في الإحرام يلبس الرجل نعلين يظهر منهما الكعب وظهر القدم، ولا بأس بالحذاء قبل الإحرام وبعده.'],
+  pk_phone:['هاتف غير مقفل','لتستعمل شريحة محلية أو شريحة إلكترونية.'],
+  pk_head:['سماعات'],
+  pk_charge:['شواحن للهاتف والأجهزة الأخرى'],
+  pk_prayw:['ثياب الصلاة'],
+  pk_ihm:['ثوبا الإحرام','غير معطّرين، واغسلهما بالماء فقط.'],
+  pk_ihw:['ثياب الإحرام','غير معطّرة، واغسليها بالماء فقط.'],
+  pk_soap:['صابون ومزيل عرق غير معطّرين','الصابون والشامبو ومزيل العرق والمناديل المعطّرة لا تجوز في الإحرام.'],
+  pk_sun:['واقي الشمس','غير معطّر فقط ما دمت محرماً.'],
+  pk_water:['قارورة ماء','لتملأها من زمزم.'],
+  pk_ins:['تأمين السفر'],
+  pk_tooth:['فرشاة ومعجون أسنان'],
+  pk_shamp:['شامبو وبلسم','غير معطّر فقط ما دمت محرماً.'],
+  pk_cash:['نقود للإنفاق والصدقة'],
+  pk_card:['بطاقة بنكية'],
+  pk_power:['شاحن متنقل'],
+  pk_socksw:['جوارب لطواف مريح'],
+  pk_socksm:['جوارب','بعد الإحرام فقط، فلا يلبس الرجل الجوارب في الإحرام.'],
+  pk_sung:['نظارة شمسية'],
+  pk_duas:['جهّز قائمة أدعيتك','أضف أدعيتك وأسماء من تدعو لهم في «أدعيتي».'],
+  pk_san:['معقّم لليدين','غير معطّر فقط ما دمت محرماً.'],
+  lostp:['لا تلتقط اللقطة في الحرم','لا تأخذ شيئاً إلا لتسلّمه إلى مكتب المفقودات (البخاري ومسلم).'],
   ghusl:['الاغتسال (أو الوضوء على الأقل)، وتقليم الأظفار وأخذ الشعر','افعل ذلك قبل الإحرام، فلا يجوز قص الشعر والأظفار بعده.'],
   perf:['قبل الإحرام: ضع العطر على رأسك ولحيتك','افعل ذلك في مكان إقامتك قبل السفر، أي قبل الدخول في الإحرام، واحذر أن يصيب ثياب الإحرام. وبعد الإحرام لا طيب مطلقاً.'],
   clothes:['البس الإزار والرداء الأبيضين','لا مخيط على قدر البدن، ولا غطاء للرأس، ونعلان يظهر منهما الكعب وظهر القدم.'],
-  clothesw:['البسي ثيابك المعتادة الواسعة الساترة','بأي لون. لا تلبسي النقاب ولا القفازين في الإحرام، ولكِ أن تسدلي الخمار على وجهك عند الرجال الأجانب.'],
+  clothesw:['البسي ثيابك المعتادة الواسعة الساترة','بأي لون. لا تلبسي النقاب ولا القفازين في الإحرام، ولكِ أن تسدلي الخمار على وجهك عند الرجال الأجانب. ومساحيق التجميل والكريمات وأحمر الشفاه المعطّرة لا تجوز في الإحرام.'],
   pray:['الصلاة قبل النية','إن حضرت فريضة فأحرم بعدها، وإلا فكثير من الناس يصلون ركعتين.'],
   niyyah:['انوِ العمرة عند الميقات','في الطائرة: البس الإحرام قبل الإقلاع أو أثناء الرحلة، وانوِ عند إعلان الطاقم عن محاذاة الميقات.'],
   talb:['ابدأ التلبية'],
@@ -363,7 +421,7 @@ const AR={
   cover:['غطِّ كتفك الأيمن'],
   maqam:['توجّه إلى مقام إبراهيم'],
   rakah:['صلِّ ركعتين خلف المقام','تجزئ في أي مكان من المسجد عند الزحام. الأولى: الكافرون، والثانية: الإخلاص.'],
-  zamzam:['اشرب من زمزم','تضلّع منه وادعُ، ويُسن صبّ شيء منه على الرأس.'],
+  zamzam:['اشرب من زمزم','تضلّع منه وادعُ، فقد قال النبي ﷺ: ماء زمزم لما شرب له (ابن ماجه). ويُسن صبّ شيء منه على الرأس.'],
   multazam:['الملتزم - ادعُ عند جدار الكعبة إن تيسّر','اختياري. الملتزم ما بين الحجر الأسود وباب الكعبة: ضع صدرك وخدك وذراعيك عليه وادعُ. اتركه إن كان الزحام شديداً.'],
   stone2:['استلم الحجر الأسود مرة أخرى إن تيسّر','اختياري. اتركه عند الزحام وتوجّه إلى الصفا.'],
   safaAyah:['اصعد إلى الصفا'],
@@ -376,7 +434,7 @@ const AR={
   salamp:['سلّم على النبي ﷺ وأبي بكر وعمر'],
   rawdah:['صلِّ في الروضة إن استطعت','الدخول بموعد مسبق، حالياً عبر تطبيق نسك - تحقق قبل ذهابك.'],
   quba:['صلِّ ركعتين في مسجد قباء','توضأ في مكان إقامتك ثم اذهب وصلِّ فيه، فقد قال النبي ﷺ إن له أجر عمرة (ابن ماجه).']},
- info:{ihram:['ما يحرم في الإحرام',['قص الشعر أو الأظفار','الطيب في البدن أو الثوب أو الطعام','عقد النكاح والجماع ومقدماته','الصيد','للرجال: تغطية الرأس ولبس المخيط','للنساء: النقاب والقفازان','من فعل شيئاً ناسياً أو جاهلاً فلا شيء عليه غالباً - اسأل أهل العلم إن شككت']]}
+ info:{tawaf:['إن حدث شيء أثناء الطواف',['إذا أقيمت الصلاة فصلِّ مع الناس، ثم أكمل الطواف من حيث توقفت، ويبقى عدد الأشواط كما هو.',{g:'m',t:'للرجال: غطِّ كتفك الأيمن للصلاة (البخاري)، ثم اكشفه إذا عدت إلى الطواف.'},'إذا انتقض وضوؤك أثناء الطواف فاخرج وتوضأ، ثم ارجع وأكمل من حيث توقفت. وبعض العلماء يرى إعادة الطواف من أوله، فاسأل عالم مجموعتك إن استطعت.']],sai:['الوضوء في السعي',['لا يشترط الوضوء للسعي، فإن انتقض وضوؤك فأكمل.']],ihram:['ما يحرم في الإحرام',['قص الشعر أو الأظفار','الطيب في البدن أو الثوب أو الطعام','استعمال أي شيء معطّر: الصابون والشامبو ومزيل العرق والمناديل المبللة والكريمات والمعقّم. ولا بأس بغير المعطّر.','الجدال والخصام والمعاصي','عقد النكاح لنفسك أو لغيرك، والجماع ومقدماته','الصيد','للرجال: تغطية الرأس ولبس المخيط','للنساء: النقاب والقفازان','من فعل شيئاً ناسياً أو جاهلاً فلا شيء عليه غالباً - اسأل أهل العلم إن شككت']]}
 };
 const UI={
  en:{arStyle:'Arabic style',classic:'Classic',clearF:'Clear',enStyle:'English text',stdF:'Standard',easyF:'Easy to read',tSteps:'Steps',tDuas:'Duas',tMine:'My duas',showTr:'Show transliteration',showMn:'Show meaning',vSteps:'Umrah steps',vDuas:'Duas',dSub:'For tawaf, sa\'i and any time',dHow:'How to use this',
@@ -422,7 +480,7 @@ const A=()=>st.lang==='ar';const U=()=>UI[st.lang];
 const it=i=>A()&&AR.items[i.id]?{t:AR.items[i.id][0],d:AR.items[i.id][1]}:{t:i.t,d:i.d};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const IC={star:o=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="${o?'currentColor':'none'}"/></svg>`,chk:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chk"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',chev:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chev"><path d="M6 3.5L10.5 8 6 12.5"/></svg>',back:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chev bk"><path d="M6 3.5L10.5 8 6 12.5"/></svg>'};
+const IC={bag:'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>',star:o=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="${o?'currentColor':'none'}"/></svg>`,chk:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chk"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',chev:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chev"><path d="M6 3.5L10.5 8 6 12.5"/></svg>',back:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chev bk"><path d="M6 3.5L10.5 8 6 12.5"/></svg>'};
 const tickSvg='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--bg)"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const dua=k=>{const d=D[k],a=A()?AR.duas[k]:null,x=a?a.x:d.x,alt=a?a.alt:d.alt;return `<div class="dua"><p class="x">${x}</p><p class="ar" lang="ar">${d.ar}</p>${a?'':`<p class="tr">${d.tr}</p><p class="mn">${d.mn}</p>`}${alt?`<p class="alt">${alt}</p>`:''}</div>`};
 const vis=i=>!i.g||i.g===st.g;
@@ -446,19 +504,22 @@ const saiHTML=()=>`<div class="counter" id="sa">
  <button class="go" id="sago"></button></div>`;
 
 const sname=s=>A()?AR.stages[s.id][0]:s.n;
-const SH={en:{ihram:'Ihram',haram:'Haram',tawaf:'Tawaf',after:'Maqam',safa:'Safa',sai:'Sa\'i',hair:'Hair'},ar:{ihram:'الإحرام',haram:'الحرم',tawaf:'الطواف',after:'المقام',safa:'الصفا',sai:'السعي',hair:'الحلق'}};
+const SH={en:{prep:'Ready',ihram:'Ihram',haram:'Haram',tawaf:'Tawaf',after:'Maqam',safa:'Safa',sai:'Sa\'i',hair:'Hair'},ar:{prep:'الاستعداد',ihram:'الإحرام',haram:'الحرم',tawaf:'الطواف',after:'المقام',safa:'الصفا',sai:'السعي',hair:'الحلق'}};
 const stnav=si=>{const s=S[si],nx=S[si+1],pv=S[si-1],ar=A(),u=U(),arw=IC.chev;
  const nlabel=nx&&nx.opt?u.opt+arw:nx?u.nextb+': '+sname(nx)+arw:'';
  return `<div class="stnav">${pv?`<button class="btn" data-go="${pv.id}">${IC.back}${u.back}</button>`:'<span></span>'}${nx?`<button class="go" data-go="${nx.id}" data-next="1">${nlabel}</button>`:''}</div>`};
 const goStage=(id,next,keep)=>{const fi=S.findIndex(x=>x.id===st.stage),ti=S.findIndex(x=>x.id===id);slideCls=ti>fi?'sl':ti<fi?'sr':'';st.passed=st.passed||{};if(next)st.passed[st.stage]=1;const sg=S.find(x=>x.id===id);if(!keep&&!(sg&&sg.counter&&st[sg.counter]>=7))delete st.passed[id];st.stage=id;save();renderStages();slideCls='';const sec=document.getElementById(id),nh=document.querySelector('.nav').offsetHeight;let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+scrollY-nh-8),behavior:rm?'auto':'smooth'})};
-const itemsHTML=s=>items(s).map(i=>{const x=it(i);return `<div class="item${st.c[i.id]?' on':''}" data-i="${i.id}"><div class="row"><label><input type="checkbox" data-c="${i.id}"${st.c[i.id]?' checked':''}><span class="tick">${tickSvg}</span><span><b>${x.t}</b>${x.d?`<small>${x.d}</small>`:''}</span></label></div>${(i.duas||[]).map(dua).join('')}</div>`}).join('');
+const GH=[['Must haves','الأساسيات'],['Good to have','يُفضَّل'],['Optional','اختياري']];
+const itemsHTML=s=>items(s).map(i=>{const x=it(i);return `${i.h!=null?`<h3 class="grp">${GH[i.h][A()?1:0]}</h3>`:''}<div class="item${st.c[i.id]?' on':''}" data-i="${i.id}"><div class="row"><label><input type="checkbox" data-c="${i.id}"${st.c[i.id]?' checked':''}><span class="tick">${tickSvg}</span><span><b>${x.t}</b>${x.d?`<small>${x.d}</small>`:''}</span></label></div>${(i.duas||[]).map(dua).join('')}</div>`}).join('');
+const infoHTML=s=>`<div class="info"><h3>${A()?AR.info[s.id][0]:s.info.h}</h3><ul>${(A()?AR.info[s.id][1]:s.info.l).filter(x=>typeof x==='string'||vis(x)).map(x=>`<li>${x.t||x}</li>`).join('')}</ul></div>`;
 let slideCls='';
 function renderStages(){
  document.getElementById('stages').innerHTML=S.map((s,si)=>`<section class="stage${s.counter?' hasc':''}${slideCls&&s.id===st.stage?' '+slideCls:''}" id="${s.id}"${s.id===st.stage?'':' hidden'}>
-  <h2>${s.opt?'':(si+1)+'. '}${sname(s)}</h2><p class="sub">${A()?AR.stages[s.id][1]:s.sub}</p>
+  <h2>${s.opt?'':(UM.indexOf(s)+1)+'. '}${sname(s)}</h2><p class="sub">${A()?AR.stages[s.id][1]:s.sub}</p>
   ${s.counter==='tawaf'?`<details class="before"${st.tawaf===0&&!st.bClosed?' open':''}><summary><span>${U().before} <span class="bcount">${items(s).filter(i=>st.c[i.id]).length}/${items(s).length}</span></span></summary>${itemsHTML(s)}</details>`:itemsHTML(s)}
-  ${s.info?`<div class="info"><h3>${A()?AR.info[s.id][0]:s.info.h}</h3><ul>${(A()?AR.info[s.id][1]:s.info.l).map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+  ${s.info&&!s.counter?infoHTML(s):''}
   ${s.counter==='tawaf'?tawafHTML():''}${s.counter==='sai'?saiHTML():''}
+  ${s.info&&s.counter?infoHTML(s):''}
   ${stnav(si)}
  </section>`).join('');
  bindCounters();drawTawaf();drawSai();progress();
@@ -547,7 +608,7 @@ function progress(){
  const ps=st.passed||{},nd=UM.filter(s=>ps[s.id]).length,ci=UM.findIndex(s=>s.id===st.stage);
  document.getElementById('pbar').style.width=(nd/UM.length*100)+'%';
  document.getElementById('madl').textContent=U().mad;
- document.getElementById('nav').innerHTML=UM.map((s,si)=>{const d=st.passed&&st.passed[s.id],c=s.id===st.stage;return `<button data-go="${s.id}" class="${c?'cur':d?'done':''}" aria-label="${sname(s)}" aria-current="${c?'step':'false'}"><span class="dot">${d&&!c?IC.chk:si+1}</span><span class="lb">${SH[st.lang][s.id]}</span></button>`}).join('');
+ const pc=st.stage==='prep';document.getElementById('nav').innerHTML=`<button data-go="prep" class="prepb${pc?' cur':''}" aria-label="${sname(S[0])}" aria-current="${pc?'step':'false'}"><span class="dot">${IC.bag}</span><span class="lb">${SH[st.lang].prep}</span></button>`+UM.map((s,si)=>{const d=st.passed&&st.passed[s.id],c=s.id===st.stage;return `<button data-go="${s.id}" class="${c?'cur':d?'done':''}" aria-label="${sname(s)}" aria-current="${c?'step':'false'}"><span class="dot">${d&&!c?IC.chk:si+1}</span><span class="lb">${SH[st.lang][s.id]}</span></button>`}).join('');
 }
 
 document.getElementById('stages').addEventListener('toggle',e=>{if(!e.target.classList||!e.target.classList.contains('before'))return;if(autoT){autoT=false;return}if(!e.target.open){st.bClosed=true;save()}},true);
@@ -563,7 +624,7 @@ const gb=document.getElementById('gearb'),pn=document.getElementById('panel');gb
 nb.addEventListener('click',()=>{st.night=!st.night;save();setN()});
 const seg=document.querySelectorAll('[data-g]');
 const setG=()=>seg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.g));
-seg.forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;save();setG();renderStages()}));
+seg.forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;st.gset=1;save();setG();renderStages()}));
 const setFs=()=>document.documentElement.style.setProperty('--fs',st.fs);
 document.getElementById('fsUp').addEventListener('click',()=>{st.fs=Math.min(1.5,+(st.fs+.1).toFixed(1));setFs();save()});
 document.getElementById('fsDown').addEventListener('click',()=>{st.fs=Math.max(.8,+(st.fs-.1).toFixed(1));setFs();save()});
@@ -573,7 +634,9 @@ rb.addEventListener('click',()=>{const u=U();document.getElementById('dlgh').tex
 document.getElementById('dlgno').addEventListener('click',closeD);
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeD()});
-document.getElementById('dlgyes').addEventListener('click',()=>{st={c:{},tawaf:0,sai:0,g:st.g,fs:st.fs,lang:st.lang,night:st.night,stage:'ihram',passed:{},fav:st.fav,my:st.my,af:st.af,ef:st.ef,rdyH:st.rdyH,hideTr:st.hideTr,hideMn:st.hideMn,dcat:st.dcat,view:'steps'};document.body.classList.remove('vd');xL();save();dlg.hidden=true;renderStages();scrollTo(0,0)});
+document.getElementById('dlgyes').addEventListener('click',()=>{st={c:{},tawaf:0,sai:0,g:st.g,gset:st.gset,fs:st.fs,lang:st.lang,night:st.night,stage:'ihram',passed:{},fav:st.fav,my:st.my,af:st.af,ef:st.ef,rdyH:st.rdyH,hideTr:st.hideTr,hideMn:st.hideMn,dcat:st.dcat,view:'steps'};document.body.classList.remove('vd');xL();save();dlg.hidden=true;renderStages();scrollTo(0,0)});
+const gd=document.getElementById('gdlg');if(!st.gset)gd.hidden=false;
+gd.querySelectorAll('[data-gp]').forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.gp;st.gset=1;save();gd.hidden=true;setG();renderStages()}));
 const lb=document.querySelectorAll('[data-l]');
 const setL=()=>{const r=document.documentElement;r.lang=st.lang;r.dir=A()?'rtl':'ltr';const u=U();
  lb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.lang));

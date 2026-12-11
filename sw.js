@@ -1,5 +1,5 @@
 // Umrah companion offline support. Bump VERSION when the page changes.
-const VERSION = 'umrah-v4';
+const VERSION = 'umrah-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
