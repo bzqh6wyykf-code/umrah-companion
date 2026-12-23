@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ee">
+<title>Makkah and Madinah: facts and history</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#050505);--card:light-dark(#fff,#121110);--ink:light-dark(#17150f,#f3ecdc);--mute:light-dark(#6b665a,#a39a86);--line:light-dark(#e4dfd2,#2a2720);--gold:light-dark(#94722a,#d9b56a);--goldbg:light-dark(#f3ebd8,#221c0f);--gtx:light-dark(#6e531a,#e2c27a)}
+:root.day{color-scheme:light}
+:root.night{color-scheme:dark;--bg:#050505;--card:#121110;--ink:#f3ecdc;--mute:#a39a86;--line:#2a2720;--gold:#d9b56a;--goldbg:#221c0f;--gtx:#e2c27a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Readex Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+[lang=ar] body{font-family:"Readex Pro","Amiri",system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{font:inherit;font-size:15px;white-space:nowrap;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer}
+.btn svg{width:18px;height:18px}
+[dir=rtl] .btn .back{transform:scaleX(-1)}
+.btn:focus-visible,.seg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font-size:1.76rem;line-height:1.15;margin:22px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 18px}
+.seg{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{font:inherit;font-weight:700;font-size:1rem;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mute);font-size:.82rem;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:0 0 12px}
+.card h2{font-size:1.12rem;line-height:1.3;margin:0 0 6px}
+.card p{margin:0}
+.card.hl{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.card:focus{outline:none}
+.card .src{margin-top:10px;font-size:.82rem;font-weight:600;color:var(--gtx)}
+.note{background:var(--goldbg);border-radius:16px;padding:16px 18px;color:var(--ink);font-size:.88rem;margin:18px 0 0}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang button{font:inherit;font-size:15px;white-space:nowrap;font-weight:600;min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:350px){.btn,.lang button{padding:0 10px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="btn" href="index.html" id="back" aria-label="Back to Umrah companion"><svg class="back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="backl">Back</span></a>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">English</button><button data-l="ar" aria-pressed="false" lang="ar">العربية</button></div>
+  </div>
+  <h1 id="h1">Makkah and Madinah</h1>
+  <p class="lead" id="lead">Facts and history about the two holy cities, each with its source.</p>
+  <div class="seg" role="group" id="seg"><button data-c="mk" aria-pressed="true">Makkah</button><button data-c="md" aria-pressed="false">Madinah</button></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+const F={
+mk:[
+ {id:'first',t:['The first house of worship','أول بيت وُضع للناس'],b:['Allah says the first house set up for people to worship in is at Bakkah, an old name for Makkah.','أخبر الله أن أول بيت وُضع للناس للعبادة هو الذي ببكة، وهي من أسماء مكة.'],s:['Quran, Al Imran 3:96','القرآن، آل عمران 96']},
+ {id:'built',t:['Built by a father and son','بناه أب وابنه'],b:['Ibrahim and his son Ismail raised the walls of the Kaaba, praying that Allah would accept it from them.','رفع إبراهيم وابنه إسماعيل عليهما السلام قواعد الكعبة، وهما يدعوان الله أن يتقبل منهما.'],s:['Quran, Al-Baqarah 2:127','القرآن، البقرة 127']},
+ {id:'aqsa',t:['40 years before Al-Aqsa','قبل الأقصى بأربعين سنة'],b:['Abu Dharr asked which mosque was set up first on earth. The Prophet ﷺ said Al-Masjid al-Haram, then Al-Aqsa, forty years later.','سأل أبو ذر: أي مسجد وُضع في الأرض أول؟ فقال النبي ﷺ: المسجد الحرام، ثم المسجد الأقصى، وبينهما أربعون سنة.'],s:['Bukhari 3366','البخاري 3366']},
+ {id:'hajar',t:['How sa\'i and Zamzam began','كيف بدأ السعي وزمزم'],b:['Hajar ran between Safa and Marwa seven times looking for water for baby Ismail. The Prophet ﷺ said this is why people do sa\'i. Then Zamzam burst out of the ground.','سعت هاجر بين الصفا والمروة سبع مرات تبحث عن ماء لابنها إسماعيل، وقال النبي ﷺ: فذلك سعي الناس بينهما. ثم نبع ماء زمزم.'],s:['Bukhari 3364','البخاري 3364']},
+ {id:'stone',t:['The Black Stone came from Jannah','الحجر الأسود من الجنة'],b:['The Prophet ﷺ said the Black Stone came down from Jannah whiter than milk, and the sins of people turned it black.','قال النبي ﷺ: نزل الحجر الأسود من الجنة وهو أشد بياضًا من اللبن، فسوّدته خطايا بني آدم.'],s:['Tirmidhi 877, al-Albani: sahih','الترمذي 877، وصححه الألباني']},
+ {id:'hijr',t:['Part of the Kaaba is outside it','جزء من الكعبة خارجها'],b:['The low curved wall next to the Kaaba (Hijr Ismail) is part of the Kaaba. When Quraysh rebuilt the Kaaba, they ran short of money and left that part out.','الحِجر بجوار الكعبة جزء منها، ولما بنتها قريش قصرت بهم النفقة فأخرجوه منها.'],s:['Bukhari 1584','البخاري 1584']},
+ {id:'p100k',t:['One prayer, 100,000 rewards','صلاة بمائة ألف'],b:['The Prophet ﷺ said one prayer in Al-Masjid al-Haram is better than 100,000 prayers anywhere else.','قال النبي ﷺ: صلاة في المسجد الحرام أفضل من مائة ألف صلاة فيما سواه.'],s:['Ibn Majah 1406, al-Albani: sahih','ابن ماجه 1406، وصححه الألباني']},
+ {id:'sanct',t:['A sanctuary since creation','حرمٌ منذ خلق السماوات'],b:['The Prophet ﷺ said Allah made Makkah sacred on the day He created the heavens and the earth. Its plants are not cut and its animals are not disturbed.','قال النبي ﷺ: إن الله حرّم مكة يوم خلق السماوات والأرض، فلا يُعضد شوكه ولا يُنفّر صيده.'],s:['Bukhari 1834','البخاري 1834']},
+ {id:'maqam',t:['A footprint you can still see','مقام إبراهيم'],b:['The Maqam is the stone Ibrahim stood on while building. Allah calls it one of the clear signs, and tells us to pray near it.','المقام هو الحجر الذي قام عليه إبراهيم وهو يبني، وجعله الله من الآيات البينات وأمر باتخاذه مصلى.'],s:['Quran 2:125 and 3:97','القرآن، البقرة 125 وآل عمران 97']},
+ {id:'kiswa',t:['A new Kiswa every year','كسوة جديدة كل عام'],b:['The Kaaba gets a new black silk Kiswa every year on 1 Muharram, the Islamic New Year. It is made in Makkah, and its Quran verses are stitched in silver thread coated with gold. Until 2022 it was changed on the Day of Arafah.','تُكسى الكعبة كسوة جديدة من الحرير الأسود كل عام في 1 محرم، وتُصنع في مكة وتُطرّز آياتها بخيوط فضة مطلية بالذهب. وكانت تُغيّر قبل عام 2022 يوم عرفة.'],s:['King Abdulaziz Complex for the Kiswa, via Gulf News (1448 AH)','مجمع الملك عبدالعزيز لكسوة الكعبة، عبر غلف نيوز (1448هـ)']},
+ {id:'hira',t:['The Quran began near Makkah','بدأ الوحي قرب مكة'],b:['The first revelation came to the Prophet ﷺ in the cave of Hira, on a mountain just outside Makkah now called Jabal al-Nour.','نزل أول الوحي على النبي ﷺ في غار حراء، في جبل قرب مكة يُسمى اليوم جبل النور.'],s:['Bukhari 3','البخاري 3']}
+],
+md:[
+ {id:'yathrib',t:['It used to be called Yathrib','كانت تُسمى يثرب'],b:['Madinah\'s old name was Yathrib. The Prophet ﷺ said Allah named it Taba, meaning good and pure.','كان اسمها القديم يثرب، وقال النبي ﷺ: إن الله تعالى سمّى المدينة طابة.'],s:['Quran 33:13; Muslim 1385','القرآن، الأحزاب 13؛ مسلم 1385']},
+ {id:'p1000',t:['One prayer, 1,000 rewards','صلاة بألف'],b:['The Prophet ﷺ said one prayer in his mosque is better than 1,000 prayers elsewhere, except Al-Masjid al-Haram.','قال النبي ﷺ: صلاة في مسجدي هذا خير من ألف صلاة فيما سواه إلا المسجد الحرام.'],s:['Bukhari 1190','البخاري 1190']},
+ {id:'rawdah',t:['A garden of Jannah','روضة من رياض الجنة'],b:['The Prophet ﷺ said the space between his house and his minbar is a garden from the gardens of Jannah. This is the Rawdah.','قال النبي ﷺ: ما بين بيتي ومنبري روضة من رياض الجنة.'],s:['Bukhari 1196','البخاري 1196']},
+ {id:'palm',t:['Built from palm trees and mud','بُني من النخل واللبن'],b:['In the Prophet\'s ﷺ time, his mosque was built of mud bricks, with a roof of palm leaves and pillars of palm trunks.','كان المسجد على عهد النبي ﷺ مبنيًا باللبن، وسقفه الجريد، وعُمُده خشب النخل.'],s:['Bukhari 446','البخاري 446']},
+ {id:'quba',t:['Quba: like an Umrah','قباء: كعمرة'],b:['Quba is the first mosque the Prophet ﷺ built in Madinah. He visited it every Saturday, and said praying there is like an Umrah.','قباء أول مسجد بناه النبي ﷺ في المدينة، وكان يأتيه كل سبت، وقال: الصلاة فيه كعمرة.'],s:['Bukhari 1193; Ibn Majah 1412, al-Albani: sahih','البخاري 1193؛ ابن ماجه 1412، وصححه الألباني']},
+ {id:'uhud',t:['A mountain that loves us','جبل يحبنا ونحبه'],b:['Looking at Uhud, the Prophet ﷺ said: this is a mountain that loves us, and we love it.','قال النبي ﷺ عن أحد: هذا جبل يحبنا ونحبه.'],s:['Bukhari 4083','البخاري 4083']},
+ {id:'angels',t:['Guarded by angels','تحرسها الملائكة'],b:['The Prophet ﷺ said angels stand at the roads into Madinah, so neither the plague nor the Dajjal can enter it.','قال النبي ﷺ: على أنقاب المدينة ملائكة، لا يدخلها الطاعون ولا الدجال.'],s:['Bukhari 1880','البخاري 1880']},
+ {id:'bless',t:['Twice the blessing','ضعف البركة'],b:['The Prophet ﷺ prayed that Allah would give Madinah twice the blessing He gave Makkah.','دعا النبي ﷺ: اللهم اجعل بالمدينة ضعفي ما جعلت بمكة من البركة.'],s:['Bukhari 1885','البخاري 1885']},
+ {id:'hijri',t:['Where the Islamic calendar starts','بداية التاريخ الهجري'],b:['The companions counted the Islamic years from the Prophet\'s ﷺ arrival in Madinah, the Hijrah.','أرّخ الصحابة التاريخ من مقدم النبي ﷺ المدينة، أي من الهجرة.'],s:['Bukhari 3934','البخاري 3934']},
+ {id:'qibla',t:['The qiblah changed here','تحويل القبلة'],b:['In Madinah, the Muslims prayed towards Jerusalem for 16 or 17 months. Then Allah turned the qiblah to the Kaaba.','صلى المسلمون في المدينة نحو بيت المقدس ستة عشر أو سبعة عشر شهرًا، ثم حوّل الله القبلة إلى الكعبة.'],s:['Bukhari 40','البخاري 40']},
+ {id:'ajwa',t:['Ajwa dates','تمر العجوة'],b:['The Prophet ﷺ said whoever eats seven Ajwa dates in the morning will not be harmed by poison or magic that day.','قال النبي ﷺ: من تصبّح كل يوم سبع تمرات عجوة لم يضره في ذلك اليوم سم ولا سحر.'],s:['Bukhari 5445','البخاري 5445']}
+]};
+const UI={en:{h1:'Makkah and Madinah',lead:'Facts and history about the two holy cities, each with its source.',mk:'Makkah',md:'Madinah',back:'Back',count:n=>`${n} facts`,note:'Every hadith here is sahih: from Bukhari or Muslim, or graded sahih by al-Albani. Modern facts come from official Saudi sources and may change.',title:'Makkah and Madinah: facts and history',lang:'Language'},
+ar:{h1:'مكة والمدينة',lead:'معلومات وتاريخ عن المدينتين المقدستين، مع مصدر كل معلومة.',mk:'مكة',md:'المدينة',back:'رجوع',count:n=>`${n} معلومة`,note:'كل الأحاديث هنا صحيحة: من البخاري أو مسلم، أو صححها الألباني. والمعلومات الحديثة من مصادر سعودية رسمية وقد تتغير.',title:'مكة والمدينة: معلومات وتاريخ',lang:'اللغة'}};
+const KEY='umrah-companion-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let city=st.fcity==='md'?'md':'mk',target=null;
+{const m=/^#(mk|md)-(\w+)$/.exec(location.hash);if(m){city=m[1];target=m[2]}}
+const save=()=>{try{const cur=JSON.parse(localStorage.getItem(KEY))||{};cur.lang=st.lang;cur.fcity=city;localStorage.setItem(KEY,JSON.stringify(cur))}catch(e){}};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function render(){
+  const ar=st.lang==='ar',i=ar?1:0,u=UI[ar?'ar':'en'],r=document.documentElement;
+  r.lang=ar?'ar':'en';r.dir=ar?'rtl':'ltr';
+  r.classList.toggle('night',!!st.night);r.classList.toggle('day',!st.night);
+  try{document.querySelector('meta[name=theme-color]').setAttribute('content',st.night?'#050505':'#f6f4ee')}catch(e){}
+  document.title=u.title;
+  if(st.fs)r.style.fontSize=Math.round(17*st.fs)+'px';
+  for(const k of ['h1','lead','note'])document.getElementById(k).textContent=u[k];
+  document.getElementById('backl').textContent=u.back;document.getElementById('back').setAttribute('aria-label',ar?'العودة إلى رفيق العمرة':'Back to Umrah companion');
+  document.querySelector('.lang').setAttribute('aria-label',u.lang);
+  document.getElementById('seg').setAttribute('aria-label',u.h1);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===(ar?'ar':'en')));
+  document.querySelectorAll('#seg button').forEach(b=>{b.textContent=u[b.dataset.c];b.setAttribute('aria-pressed',b.dataset.c===city)});
+  const L=F[city];
+  document.getElementById('count').textContent=u.count(L.length);
+  document.getElementById('list').innerHTML=L.map(f=>`<article class="card" id="f-${f.id}" tabindex="-1"><h2>${esc(f.t[i])}</h2><p>${esc(f.b[i])}</p><p class="src">${esc(f.s[i])}</p></article>`).join('');
+}
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===city)return;city=b.dataset.c;save();render();const s=document.getElementById('seg');if(s.getBoundingClientRect().top<=1)scrollTo(0,s.offsetTop)});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lang=b.dataset.l;save();render()});
+render();
+if(target){const el=document.getElementById('f-'+target);if(el){requestAnimationFrame(()=>{const sh=document.getElementById('seg').offsetHeight;scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-sh-8));el.focus({preventScroll:true});el.classList.add('hl')})}}
+document.getElementById('back').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&/index\.html$|\/$/.test(new URL(document.referrer).pathname)&&history.length>1){e.preventDefault();history.back()}}catch(_){}});
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>

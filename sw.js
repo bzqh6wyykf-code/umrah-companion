@@ -1,6 +1,6 @@
 // Umrah companion offline support. Bump VERSION when the page changes.
-const VERSION = 'umrah-v7';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const VERSION = 'umrah-v10';
+const SHELL = ['./', './index.html', './facts.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -23,8 +23,10 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   // The page: try the network first so updates show, fall back to the saved copy offline
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return r; })
-      .catch(() => caches.match('./index.html').then(r => r || caches.match('./'))));
+    const isFacts = /facts\.html$/.test(url.pathname);
+    const key = isFacts ? './facts.html' : './index.html';
+    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(key, copy)); return r; })
+      .catch(() => caches.match(key).then(r => r || caches.match('./index.html')).then(r => r || caches.match('./'))));
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return r; })));

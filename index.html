@@ -56,7 +56,7 @@ html{scroll-padding-top:68px}
 .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 0}
 .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .scroll{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;padding:10px 0 8px}
 .nav button{border:0;background:none;padding:2px 0;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mute)}
 .nav .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);transition:background .2s,border-color .2s}
@@ -68,6 +68,12 @@ html{scroll-padding-top:68px}
 @media(max-width:350px){.nav .lb{font-size:10.5px}.nav .dot{width:28px;height:28px}}
 .nav .prepb .dot{border-style:dashed}.nav .prepb .dot .ic{width:16px;height:16px}
 .item+h3.grp,h3.grp{font-size:calc(14px*var(--fs));color:var(--gtx);margin:18px 0 6px;font-weight:700}
+.pkc{font-size:calc(14px*var(--fs));font-weight:700;color:var(--gtx);margin:-4px 0 4px}
+.btn.ilink{display:block;margin:2px 0 12px 58px;font-size:calc(14px*var(--fs))}[dir=rtl] .btn.ilink{margin:2px 58px 12px 0}
+.btn.ilink.fl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--gtx);border-color:var(--goldbg);background:var(--goldbg);text-align:start;line-height:1.35;padding:9px 14px;min-height:44px;max-width:calc(100% - 74px)}.btn.ilink.fl .ic{width:18px;height:18px;flex:none}
+.counter .btn.ilink{margin:10px 0 4px;width:100%}
+.info p{margin:0}
+.info.flash{animation:flash 1.2s ease-out}@keyframes flash{0%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 3px transparent}}@media(prefers-reduced-motion:reduce){.info.flash{animation:none}}
 .madl{display:block;text-align:center;font-size:13px;color:var(--mute);padding:0 0 6px;background:none;border:0;width:100%;min-height:32px}
 .madl.cur{color:var(--ink);font-weight:700}
 .stnav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin:18px 0 8px}
@@ -264,6 +270,7 @@ body:not(.vd) #duav{display:none}
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgh"><div><h3 id="dlgh">Start over?</h3><p id="dlgp"></p><div class="row2"><button class="no" id="dlgno">Cancel</button><button class="yes" id="dlgyes">Clear all</button></div></div></div>
 <footer class="wrap" id="foot">
   <button class="btn" id="madl" data-go="madinah" style="margin-bottom:14px"></button>
+<a class="btn" id="factl" href="facts.html" style="margin-bottom:14px;text-decoration:none;display:inline-flex;align-items:center"></a>
   <p id="foot1"></p>
   <p class="inst" id="foot2" hidden></p>
 </footer>
@@ -480,7 +487,7 @@ const A=()=>st.lang==='ar';const U=()=>UI[st.lang];
 const it=i=>A()&&AR.items[i.id]?{t:AR.items[i.id][0],d:AR.items[i.id][1]}:{t:i.t,d:i.d};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const IC={bag:'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>',star:o=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="${o?'currentColor':'none'}"/></svg>`,chk:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chk"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',chev:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chev"><path d="M6 3.5L10.5 8 6 12.5"/></svg>',back:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chev bk"><path d="M6 3.5L10.5 8 6 12.5"/></svg>'};
+const IC={spark:'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',bag:'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>',star:o=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="${o?'currentColor':'none'}"/></svg>`,chk:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chk"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',chev:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chev"><path d="M6 3.5L10.5 8 6 12.5"/></svg>',back:'<svg viewBox="0 0 16 16" aria-hidden="true" class="ic chev bk"><path d="M6 3.5L10.5 8 6 12.5"/></svg>'};
 const tickSvg='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--bg)"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const dua=k=>{const d=D[k],a=A()?AR.duas[k]:null,x=a?a.x:d.x,alt=a?a.alt:d.alt;return `<div class="dua"><p class="x">${x}</p><p class="ar" lang="ar">${d.ar}</p>${a?'':`<p class="tr">${d.tr}</p><p class="mn">${d.mn}</p>`}${alt?`<p class="alt">${alt}</p>`:''}</div>`};
 const vis=i=>!i.g||i.g===st.g;
@@ -492,6 +499,7 @@ const tawafHTML=()=>`<div class="counter" id="tw">
  <p class="cstat"><strong id="twn"></strong><span>${U().of}</span></p>
  <div class="pills" id="twp" aria-hidden="true"></div>
  <div class="sub2"><button class="btn" id="twundo">${U().undo}</button><span>${U().lost}</span></div>
+  <button class="btn ilink" data-jump="tawafinfo">${A()?'أقيمت الصلاة أو انتقض الوضوء؟':'Prayer started or lost wudu?'}</button>
  ${mapHTML()}
  <div id="twnow"></div><button class="btn more" data-view="duas">${U().moreD}</button>
  <button class="go" id="twgo"></button></div>`;
@@ -504,18 +512,20 @@ const saiHTML=()=>`<div class="counter" id="sa">
  <button class="go" id="sago"></button></div>`;
 
 const sname=s=>A()?AR.stages[s.id][0]:s.n;
-const SH={en:{prep:'Ready',ihram:'Ihram',haram:'Haram',tawaf:'Tawaf',after:'Maqam',safa:'Safa',sai:'Sa\'i',hair:'Hair'},ar:{prep:'الاستعداد',ihram:'الإحرام',haram:'الحرم',tawaf:'الطواف',after:'المقام',safa:'الصفا',sai:'السعي',hair:'الحلق'}};
+const SH={en:{prep:'Ready',ihram:'Ihram',haram:'Haram',tawaf:'Tawaf',after:'Maqam',safa:'Safa',sai:'Sa\'i',hair:'Hair'},ar:{prep:'استعد',ihram:'الإحرام',haram:'الحرم',tawaf:'الطواف',after:'المقام',safa:'الصفا',sai:'السعي',hair:'الحلق'}};
 const stnav=si=>{const s=S[si],nx=S[si+1],pv=S[si-1],ar=A(),u=U(),arw=IC.chev;
  const nlabel=nx&&nx.opt?u.opt+arw:nx?u.nextb+': '+sname(nx)+arw:'';
  return `<div class="stnav">${pv?`<button class="btn" data-go="${pv.id}">${IC.back}${u.back}</button>`:'<span></span>'}${nx?`<button class="go" data-go="${nx.id}" data-next="1">${nlabel}</button>`:''}</div>`};
 const goStage=(id,next,keep)=>{const fi=S.findIndex(x=>x.id===st.stage),ti=S.findIndex(x=>x.id===id);slideCls=ti>fi?'sl':ti<fi?'sr':'';st.passed=st.passed||{};if(next)st.passed[st.stage]=1;const sg=S.find(x=>x.id===id);if(!keep&&!(sg&&sg.counter&&st[sg.counter]>=7))delete st.passed[id];st.stage=id;save();renderStages();slideCls='';const sec=document.getElementById(id),nh=document.querySelector('.nav').offsetHeight;let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+scrollY-nh-8),behavior:rm?'auto':'smooth'})};
+const pkTxt=()=>{const L=items(S[0]),n=L.filter(i=>st.c[i.id]).length;return A()?`جهّزت ${n} من ${L.length}`:`${n} of ${L.length} packed`};
+const FL={enter:['mk-p100k','One prayer, 100,000 rewards','صلاة بمائة ألف'],sight:['mk-first','The first house of worship','أول بيت وُضع للناس'],line:['mk-stone','The Black Stone came from Jannah','الحجر الأسود من الجنة'],maqam:['mk-maqam','A footprint you can still see','مقام إبراهيم'],zamzam:['mk-hajar','How sa\'i and Zamzam began','كيف بدأ السعي وزمزم'],safaAyah:['mk-hajar','How sa\'i and Zamzam began','كيف بدأ السعي وزمزم'],nabawi:['md-p1000','One prayer, 1,000 rewards','صلاة بألف'],rawdah:['md-rawdah','A garden of Jannah','روضة من رياض الجنة'],quba:['md-quba','Quba: like an Umrah','قباء: كعمرة']};
 const GH=[['Must haves','الأساسيات'],['Good to have','يُفضَّل'],['Optional','اختياري']];
-const itemsHTML=s=>items(s).map(i=>{const x=it(i);return `${i.h!=null?`<h3 class="grp">${GH[i.h][A()?1:0]}</h3>`:''}<div class="item${st.c[i.id]?' on':''}" data-i="${i.id}"><div class="row"><label><input type="checkbox" data-c="${i.id}"${st.c[i.id]?' checked':''}><span class="tick">${tickSvg}</span><span><b>${x.t}</b>${x.d?`<small>${x.d}</small>`:''}</span></label></div>${(i.duas||[]).map(dua).join('')}</div>`}).join('');
-const infoHTML=s=>`<div class="info"><h3>${A()?AR.info[s.id][0]:s.info.h}</h3><ul>${(A()?AR.info[s.id][1]:s.info.l).filter(x=>typeof x==='string'||vis(x)).map(x=>`<li>${x.t||x}</li>`).join('')}</ul></div>`;
+const itemsHTML=s=>items(s).map(i=>{const x=it(i);return `${i.h!=null?`<h3 class="grp">${GH[i.h][A()?1:0]}</h3>`:''}<div class="item${st.c[i.id]?' on':''}" data-i="${i.id}"><div class="row"><label><input type="checkbox" data-c="${i.id}"${st.c[i.id]?' checked':''}><span class="tick">${tickSvg}</span><span><b>${x.t}</b>${x.d?`<small>${x.d}</small>`:''}</span></label></div>${FL[i.id]?`<a class="btn ilink fl" href="facts.html#${FL[i.id][0]}">${IC.spark}<span>${A()?'هل تعلم؟ '+FL[i.id][2]:'Did you know? '+FL[i.id][1]}</span></a>`:''}${i.id==='pk_duas'?`<button class="btn ilink" data-view="duas" data-dcat="mine">${A()?'افتح أدعيتي':'Open My duas'}</button>`:''}${(i.duas||[]).map(dua).join('')}</div>`}).join('');
+const infoHTML=s=>{const L=(A()?AR.info[s.id][1]:s.info.l).filter(x=>typeof x==='string'||vis(x)).map(x=>x.t||x);return `<div class="info" id="${s.id}info" tabindex="-1"><h3>${A()?AR.info[s.id][0]:s.info.h}</h3>${L.length===1?`<p>${L[0]}</p>`:`<ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`}</div>`};
 let slideCls='';
 function renderStages(){
  document.getElementById('stages').innerHTML=S.map((s,si)=>`<section class="stage${s.counter?' hasc':''}${slideCls&&s.id===st.stage?' '+slideCls:''}" id="${s.id}"${s.id===st.stage?'':' hidden'}>
-  <h2>${s.opt?'':(UM.indexOf(s)+1)+'. '}${sname(s)}</h2><p class="sub">${A()?AR.stages[s.id][1]:s.sub}</p>
+  <h2>${s.opt?'':(UM.indexOf(s)+1)+'. '}${sname(s)}</h2><p class="sub">${A()?AR.stages[s.id][1]:s.sub}</p>${s.id==='prep'?`<p class="pkc" id="pkc" aria-live="polite">${pkTxt()}</p>`:''}
   ${s.counter==='tawaf'?`<details class="before"${st.tawaf===0&&!st.bClosed?' open':''}><summary><span>${U().before} <span class="bcount">${items(s).filter(i=>st.c[i.id]).length}/${items(s).length}</span></span></summary>${itemsHTML(s)}</details>`:itemsHTML(s)}
   ${s.info&&!s.counter?infoHTML(s):''}
   ${s.counter==='tawaf'?tawafHTML():''}${s.counter==='sai'?saiHTML():''}
@@ -607,13 +617,13 @@ document.getElementById('toastu').addEventListener('click',()=>{if(!lastK)return
 function progress(){
  const ps=st.passed||{},nd=UM.filter(s=>ps[s.id]).length,ci=UM.findIndex(s=>s.id===st.stage);
  document.getElementById('pbar').style.width=(nd/UM.length*100)+'%';
- document.getElementById('madl').textContent=U().mad;
- const pc=st.stage==='prep';document.getElementById('nav').innerHTML=`<button data-go="prep" class="prepb${pc?' cur':''}" aria-label="${sname(S[0])}" aria-current="${pc?'step':'false'}"><span class="dot">${IC.bag}</span><span class="lb">${SH[st.lang].prep}</span></button>`+UM.map((s,si)=>{const d=st.passed&&st.passed[s.id],c=s.id===st.stage;return `<button data-go="${s.id}" class="${c?'cur':d?'done':''}" aria-label="${sname(s)}" aria-current="${c?'step':'false'}"><span class="dot">${d&&!c?IC.chk:si+1}</span><span class="lb">${SH[st.lang][s.id]}</span></button>`}).join('');
+ document.getElementById('madl').textContent=U().mad;document.getElementById('factl').textContent=A()?'معلومات عن مكة والمدينة':'Makkah and Madinah facts';
+ const pc=st.stage==='prep',pL=items(S[0]),pd=pL.length&&pL.every(i=>st.c[i.id]);document.getElementById('nav').innerHTML=`<button data-go="prep" class="prepb${pc?' cur':pd?' done':''}" aria-label="${sname(S[0])}" aria-current="${pc?'step':'false'}"><span class="dot">${pd&&!pc?IC.chk:IC.bag}</span><span class="lb">${SH[st.lang].prep}</span></button>`+UM.map((s,si)=>{const d=st.passed&&st.passed[s.id],c=s.id===st.stage;return `<button data-go="${s.id}" class="${c?'cur':d?'done':''}" aria-label="${sname(s)}" aria-current="${c?'step':'false'}"><span class="dot">${d&&!c?IC.chk:si+1}</span><span class="lb">${SH[st.lang][s.id]}</span></button>`}).join('');
 }
 
 document.getElementById('stages').addEventListener('toggle',e=>{if(!e.target.classList||!e.target.classList.contains('before'))return;if(autoT){autoT=false;return}if(!e.target.open){st.bClosed=true;save()}},true);
 document.getElementById('stages').addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;st.c[id]=e.target.checked;
- e.target.closest('.item').classList.toggle('on',e.target.checked);save();progress();
+ e.target.closest('.item').classList.toggle('on',e.target.checked);save();progress();const pk=document.getElementById('pkc');if(pk)pk.textContent=pkTxt();
  const bc=e.target.closest('.before');if(bc){const s=S.find(x=>x.id===st.stage);bc.querySelector('.bcount').textContent=items(s).filter(i=>st.c[i.id]).length+'/'+items(s).length}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStage(b.dataset.go,!!b.dataset.next,!!b.dataset.keep)});
 if(!S.some(s=>s.id===st.stage))st.stage='ihram';
@@ -682,7 +692,8 @@ const setView=(v,jump)=>{st.view=v;save();document.body.classList.toggle('vd',v=
  document.querySelectorAll('.vtabs [data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));try{updTabs()}catch(e){}
  if(v==='duas'){renderDuas();scrollTo(0,st.dy||0)}
  else if(jump){const sec=document.getElementById(st.stage);if(sec){const nh=document.querySelector('.nav').offsetHeight;scrollTo(0,Math.max(0,sec.getBoundingClientRect().top+scrollY-nh-8))}}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view,true)});
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;const t=document.getElementById(j.dataset.jump);if(!t)return;let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}const nh=document.querySelector('.nav').offsetHeight;scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-nh-8),behavior:rm?'auto':'smooth'});t.focus({preventScroll:true});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){if(b.dataset.dcat){st.dcat=b.dataset.dcat;st.dy=0}setView(b.dataset.view,true)}});
 
 // Phone set-up card
 const isSA=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
@@ -733,6 +744,9 @@ document.getElementById('panel').addEventListener('click',e=>{const a=e.target.c
 function xL(){const u=U();setFonts();document.getElementById('tbl1').textContent=u.tSteps;document.getElementById('tbl2').textContent=u.tDuas;document.getElementById('tbl3').textContent=u.tMine;updTabs();setTM();document.getElementById('vt1').textContent=u.vSteps;document.getElementById('vt2').textContent=u.vDuas;document.getElementById('pl_s').textContent=u.setup;document.getElementById('rdyShow').textContent=u.show;renderReady();if(st.view==='duas')renderDuas()}
 setG();setFs();setL();setN();renderStages();setView(st.view==='duas'?'duas':'steps');
 {let syT,syR;addEventListener('scroll',()=>{if(syR)return;syR=requestAnimationFrame(()=>{syR=0;if(document.body.classList.contains('vd')){st.dy=Math.round(scrollY);clearTimeout(syT);syT=setTimeout(save,400)}})},{passive:true});addEventListener('pagehide',save)}
+document.addEventListener('click',e=>{if(e.target.closest('a.fl'))try{sessionStorage.setItem('retY',Math.round(scrollY))}catch(_){}});
+{let ry=null;try{ry=sessionStorage.getItem('retY');sessionStorage.removeItem('retY')}catch(_){}if(ry!==null&&st.view!=='duas'){const go=()=>scrollTo(0,+ry);go();requestAnimationFrame(go);if(document.fonts)document.fonts.ready.then(go)}}
+addEventListener('pageshow',e=>{if(e.persisted){let ry=null;try{ry=sessionStorage.getItem('retY');sessionStorage.removeItem('retY')}catch(_){}if(ry!==null&&st.view!=='duas')scrollTo(0,+ry)}});
 if(st.view==='duas'&&st.dy&&document.fonts)document.fonts.ready.then(()=>{if(document.body.classList.contains('vd'))scrollTo(0,st.dy)});
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.serviceWorker.controller)warmFonts();else navigator.serviceWorker.addEventListener('controllerchange',warmFonts,{once:true});checkOffline()}}catch(e){}
 }
